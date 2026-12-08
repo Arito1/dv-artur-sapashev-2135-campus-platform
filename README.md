@@ -76,7 +76,7 @@ terraform -chdir=infra apply
 bash ops/github-setup.sh                                 # GitHub variables, environments, protection of main
 ```
 
-The VMs configure themselves in about 10 minutes. Then run the `cd` workflow to fill staging, and push a `v*` tag for production. `terraform -chdir=infra destroy` removes everything, backups included.
+The VMs configure themselves in about 10 minutes. Then run the `cd` workflow (`gh workflow run cd.yml`) to fill staging, and push a `v*` tag for production. `terraform -chdir=infra destroy` removes everything, backups included.
 
 ## Release and roll back
 
@@ -108,7 +108,7 @@ How to read the probes: `/healthz` fails when the process is dead, `/readyz` fai
 ## Monitoring and logs
 
 ```bash
-bash ops/tunnel.sh grafana      # http://localhost:3000, user admin
+bash ops/tunnel.sh grafana      # http://localhost:13000, user admin
 bash ops/tunnel.sh prometheus   # http://localhost:9090/alerts
 ```
 

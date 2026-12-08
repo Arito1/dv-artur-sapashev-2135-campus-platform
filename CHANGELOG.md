@@ -4,6 +4,11 @@ Versions follow [semver](https://semver.org). Every version is a git tag, a GitH
 
 ## Unreleased
 
+## 1.0.0 - 2026-12-08
+
+- The staging deploy can be started by hand, which a rebuilt platform with an empty registry needs
+- The Grafana tunnel uses local port 13000, so it does not clash with other projects on 3000
+
 ## 0.2.0 - 2026-12-08
 
 - Filter job postings by type: `GET /api/items?job_type=internship`
