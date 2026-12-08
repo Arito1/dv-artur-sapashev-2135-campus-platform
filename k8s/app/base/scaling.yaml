@@ -1,0 +1,25 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: dv-artur-sapashev-2135-app
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: dv-artur-sapashev-2135-app }
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 } # variant hpa_cpu_target
+  behavior:
+    scaleDown: { stabilizationWindowSeconds: 120 }
+---
+# A drain may take pods only one at a time.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: dv-artur-sapashev-2135-app
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app: dv-artur-sapashev-2135-app }

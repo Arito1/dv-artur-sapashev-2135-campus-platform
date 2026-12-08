@@ -1,0 +1,36 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dv-artur-sapashev-2135-app
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: dv-artur-sapashev-2135-app, port: { name: http } } }
+---
+# /metrics is for Prometheus inside the cluster, not for the internet.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dv-artur-sapashev-2135-metrics-blocked
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: dv-artur-sapashev-2135-prod-dv-artur-sapashev-2135-block@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /metrics
+            pathType: Prefix
+            backend: { service: { name: dv-artur-sapashev-2135-app, port: { name: http } } }
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: dv-artur-sapashev-2135-block
+spec:
+  ipAllowList:
+    sourceRange: [127.0.0.1/32] # nobody outside Traefik itself: everyone gets 403

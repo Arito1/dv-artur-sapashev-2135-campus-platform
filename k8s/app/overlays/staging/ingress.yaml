@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dv-artur-sapashev-2135-app
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: dv-artur-sapashev-2135-staging-dv-artur-sapashev-2135-strip@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /staging
+            pathType: Prefix
+            backend: { service: { name: dv-artur-sapashev-2135-app, port: { name: http } } }
+---
+# The app does not know about /staging, so the ingress removes it.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: dv-artur-sapashev-2135-strip
+spec:
+  stripPrefix:
+    prefixes: [/staging]

@@ -1,0 +1,83 @@
+# IMAGE, APP_VERSION, AWS_REGION and UPLOADS_BUCKET are filled in by ops/deploy.sh
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dv-artur-sapashev-2135-app
+  labels: { app: dv-artur-sapashev-2135-app }
+spec:
+  # no "replicas": the HorizontalPodAutoscaler owns that number (minimum 2)
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels: { app: dv-artur-sapashev-2135-app }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0 # never fewer ready pods than before
+      maxSurge: 1
+  template:
+    metadata:
+      labels: { app: dv-artur-sapashev-2135-app }
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      topologySpreadConstraints: # one replica per node when possible
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: { app: dv-artur-sapashev-2135-app }
+          matchLabelKeys: [pod-template-hash]
+      tolerations: # leave a dead node after 30 seconds instead of 5 minutes
+        - { key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 30 }
+        - { key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 30 }
+      containers:
+        - name: app
+          image: ${IMAGE}
+          ports:
+            - { name: http, containerPort: 8000 }
+          envFrom:
+            - configMapRef: { name: dv-artur-sapashev-2135-app }
+          env:
+            - { name: APP_VERSION, value: "${APP_VERSION}" }
+            - { name: AWS_DEFAULT_REGION, value: "${AWS_REGION}" }
+            - { name: BUCKET, value: "${UPLOADS_BUCKET}" }
+            - { name: SECRET_KEY_FILE, value: /run/secrets/app/SECRET_KEY }
+            - { name: DB_PASSWORD_FILE, value: /run/secrets/app/DB_PASSWORD }
+          resources:
+            requests: { cpu: 100m, memory: 160Mi }
+            limits: { cpu: 500m, memory: 320Mi }
+          startupProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe: # only "is the process alive": a DB outage must not restart pods
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 10
+            timeoutSeconds: 3
+          readinessProbe: # checks DB and S3: an unready pod gets no traffic
+            httpGet: { path: /readyz, port: http }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          lifecycle:
+            preStop: # let the ingress forget this pod before it stops
+              sleep: { seconds: 8 }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: secrets, mountPath: /run/secrets/app, readOnly: true }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: secrets
+          secret:
+            secretName: dv-artur-sapashev-2135-app
+            defaultMode: 0440
+        - name: tmp # uploads are buffered here
+          emptyDir: { sizeLimit: 100Mi }

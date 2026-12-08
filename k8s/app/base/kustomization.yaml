@@ -1,0 +1,17 @@
+resources:
+  - deployment.yaml
+  - service.yaml
+  - scaling.yaml
+  - secrets.yaml
+  - networkpolicy.yaml
+configMapGenerator:
+  # the generated name ends with a hash, so a config change restarts the pods
+  - name: dv-artur-sapashev-2135-app
+    literals:
+      - APP_NAME=Campus job board
+      - APP_OWNER=Artur Sapashev (dv-artur-sapashev-2135)
+      - DB_URL=mysql+pymysql://app_rw:${DB_PASSWORD}@10.46.11.10:3306/campus
+      - STORAGE_BACKEND=s3
+      - PASSWORD_MIN_LENGTH=13
+      - LOG_LEVEL=INFO
+      - LOG_FORMAT=json

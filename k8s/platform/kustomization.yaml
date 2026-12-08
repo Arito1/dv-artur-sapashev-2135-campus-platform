@@ -1,0 +1,5 @@
+# Things everything else depends on. Applied first by ops/deploy.sh platform.
+resources:
+  - namespaces.yaml
+  - external-secrets.yaml
+  - traefik.yaml

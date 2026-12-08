@@ -1,0 +1,16 @@
+# Settings for the ingress controller that ships with k3s.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik # fixed name: k3s looks for exactly this one
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    # stay on the node with the public IP, so the agent can be drained safely
+    nodeSelector:
+      node-role.kubernetes.io/control-plane: "true"
+    # JSON access log with the request id, to follow one request from ingress to app
+    additionalArguments:
+      - --accesslog=true
+      - --accesslog.format=json
+      - --accesslog.fields.headers.names.X-Request-Id=keep
