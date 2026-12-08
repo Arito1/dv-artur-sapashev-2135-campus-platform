@@ -4,6 +4,7 @@ name: cd
 on:
   push:
     branches: [main]
+  workflow_dispatch: # after the platform was rebuilt: the new registry is empty
 
 permissions:
   contents: read

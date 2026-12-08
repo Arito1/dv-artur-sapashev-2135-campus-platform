@@ -3,7 +3,7 @@
 set -euo pipefail
 export MSYS_NO_PATHCONV=1 AWS_PAGER=""
 case "${1:-}" in
-  grafana) remote=30300 local=3000 ;;
+  grafana) remote=30300 local=13000 ;;
   prometheus) remote=30900 local=9090 ;;
   *) echo "usage: $0 grafana|prometheus" >&2; exit 2 ;;
 esac
