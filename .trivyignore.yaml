@@ -1,0 +1,14 @@
+# Accepted exceptions. Everything else HIGH or CRITICAL blocks the merge.
+misconfigurations:
+  - id: AWS-0104
+    paths: [infra/firewall.tf]
+    statement: Outbound traffic is open because package mirrors, image registries and AWS APIs have no fixed IPs. Inbound stays closed.
+  - id: AWS-0132
+    paths: [infra/storage.tf]
+    statement: Buckets use SSE-S3 (AES-256). A customer-managed KMS key costs 1 USD a month and adds nothing when one account owns everything.
+  - id: KSV-0009
+    paths: [k8s/observability/exporters.yaml]
+    statement: node-exporter needs the host network to report real network statistics of the node.
+  - id: KSV-0121
+    paths: [k8s/observability/exporters.yaml]
+    statement: node-exporter reads the host file system (read-only mount) to report disk usage.
