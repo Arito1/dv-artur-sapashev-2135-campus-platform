@@ -12,7 +12,7 @@ COMMON_PASSWORDS = {
 # fmt: on
 
 
-def check_password(password: str, min_length: int = 12) -> dict:
+def check_password(password: str, min_length: int = 13) -> dict:
     rules = {
         "min_length": len(password) >= min_length,
         "has_upper": any(c.isupper() for c in password),

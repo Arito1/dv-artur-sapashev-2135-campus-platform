@@ -3,9 +3,13 @@
 import json
 import logging
 import sys
+from contextvars import ContextVar
 from datetime import UTC, datetime
 
-EXTRA_FIELDS = ("request_id", "method", "path", "status", "duration_ms", "event")
+EXTRA_FIELDS = ("method", "path", "status", "duration_ms", "event", "job_id")
+
+# Set by the HTTP middleware, so every line logged during a request carries its id.
+request_id_var: ContextVar[str] = ContextVar("request_id", default="")
 
 
 class JsonFormatter(logging.Formatter):
@@ -16,6 +20,8 @@ class JsonFormatter(logging.Formatter):
             "logger": record.name,
             "msg": record.getMessage(),
         }
+        if request_id_var.get():
+            data["request_id"] = request_id_var.get()
         for key in EXTRA_FIELDS:
             if hasattr(record, key):
                 data[key] = getattr(record, key)

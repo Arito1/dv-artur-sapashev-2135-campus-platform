@@ -28,7 +28,6 @@ class Settings:
     app_version: str
     git_sha: str
     db_url: str
-    clickhouse_url: str | None
     storage_backend: str
     bucket: str
     secret_key: str
@@ -67,23 +66,22 @@ def load_settings() -> Settings:
         raise ConfigError("DB_URL must be PostgreSQL (postgresql+psycopg://) or MySQL (mysql+pymysql://)")
 
     backend = (env("STORAGE_BACKEND", "local") or "local").lower()
-    if backend not in ("local", "s3", "gcs"):
-        raise ConfigError("STORAGE_BACKEND must be local, s3 or gcs")
+    if backend not in ("local", "s3"):
+        raise ConfigError("STORAGE_BACKEND must be local or s3")
     bucket = env("BUCKET", "./data/uploads" if backend == "local" else "") or ""
     if not bucket:
         raise ConfigError(f"BUCKET is required for STORAGE_BACKEND={backend}")
 
     return Settings(
-        app_name=env("APP_NAME", "campus-app"),
+        app_name=env("APP_NAME", "Campus job board"),
         app_owner=env("APP_OWNER", "unknown student"),
         app_version=env("APP_VERSION", "dev"),
         git_sha=env("GIT_SHA", ""),
         db_url=db_url,
-        clickhouse_url=env("CLICKHOUSE_URL") or None,
         storage_backend=backend,
         bucket=bucket,
         secret_key=secret_key,
         log_level=(env("LOG_LEVEL", "INFO") or "INFO").upper(),
         log_format=(env("LOG_FORMAT", "json") or "json").lower(),
-        password_min_length=int(env("PASSWORD_MIN_LENGTH", "12") or 12),
+        password_min_length=int(env("PASSWORD_MIN_LENGTH", "13") or 13),
     )

@@ -65,7 +65,10 @@ def test_password_checker(client):
     assert weak["ok"] is False
     assert weak["rules"]["not_common"] is False
     assert check_password("Str0ng!Passw0rd#2026")["ok"] is True
-    assert check_password("Short1!", min_length=12)["rules"]["min_length"] is False
+    # variant: at least 13 characters, symbol required
+    assert check_password("Campus-Jobs1")["rules"]["min_length"] is False  # 12 characters
+    assert check_password("Campus-Jobs12")["ok"] is True  # 13 characters
+    assert check_password("CampusJobs2026x")["rules"]["has_symbol"] is False
 
 
 def test_secret_key_required(monkeypatch):
@@ -86,3 +89,21 @@ def test_secrets_from_files(tmp_path, monkeypatch):
     assert s.secret_key == GOOD_KEY
     assert s.db_url == "postgresql+psycopg://app_rw:p%40ss%2Fword@db:5432/campus"
     assert s.db_engine == "postgresql"
+
+
+def test_job_fields_and_home_page(client):
+    job = {"title": "Library assistant", "company": "Campus library", "job_type": "part-time", "salary_kzt": 90000}
+    assert client.post("/api/items", json=job).json()["salary_kzt"] == 90000
+    assert "Library assistant" in client.get("/").text
+    assert client.post("/api/items", json={"title": "x", "job_type": "volunteer"}).status_code == 422
+
+
+def test_request_id_is_on_every_log_line(client, capsys):
+    import json
+    import logging
+    import sys
+
+    logging.getLogger().handlers[0].setStream(sys.stdout)  # the handler was made before capsys replaced stdout
+    client.post("/api/items", json={"title": "traced"}, headers={"x-request-id": "trace-me-1"})
+    lines = [json.loads(line) for line in capsys.readouterr().out.splitlines() if line.startswith("{")]
+    assert {"job created", "request"} <= {line["msg"] for line in lines if line.get("request_id") == "trace-me-1"}

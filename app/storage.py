@@ -1,8 +1,7 @@
-"""Object storage for attachments: local directory, Amazon S3 or Google Cloud Storage.
+"""Object storage for attachments: local directory or Amazon S3.
 
-Credentials are never read here: boto3 and google-cloud-storage use their
-default chains (instance role / service account / env), which is what the
-project requires. boto3 also honours AWS_ENDPOINT_URL (moto, MinIO...).
+Credentials are never read here: boto3 uses its default chain, which on our
+nodes ends at the EC2 instance role. No access keys anywhere.
 """
 
 from pathlib import Path
@@ -46,24 +45,5 @@ class S3Storage:
             return False
 
 
-class GCSStorage:
-    def __init__(self, bucket: str):
-        from google.cloud import storage
-
-        self.bucket = storage.Client().bucket(bucket)
-
-    def put(self, key: str, data: bytes, content_type: str) -> None:
-        self.bucket.blob(key).upload_from_string(data, content_type=content_type)
-
-    def get(self, key: str) -> bytes:
-        return self.bucket.blob(key).download_as_bytes()
-
-    def check(self) -> bool:
-        try:
-            return self.bucket.exists()
-        except Exception:
-            return False
-
-
 def make_storage(backend: str, bucket: str):
-    return {"local": LocalStorage, "s3": S3Storage, "gcs": GCSStorage}[backend](bucket)
+    return {"local": LocalStorage, "s3": S3Storage}[backend](bucket)
