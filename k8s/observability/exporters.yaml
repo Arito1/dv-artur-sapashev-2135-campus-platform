@@ -1,0 +1,155 @@
+# node-exporter: CPU, memory and disk of every node
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: dv-artur-sapashev-2135-node-exporter
+spec:
+  selector:
+    matchLabels: { app: dv-artur-sapashev-2135-node-exporter }
+  template:
+    metadata:
+      labels: { app: dv-artur-sapashev-2135-node-exporter }
+    spec:
+      automountServiceAccountToken: false
+      hostNetwork: true # host network statistics, and a fixed address node:9100
+      tolerations: [{ operator: Exists }]
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: node-exporter
+          image: prom/node-exporter:v1.13.1
+          args:
+            - --path.rootfs=/host
+            - --web.listen-address=$(NODE_IP):9100
+          env:
+            - name: NODE_IP
+              valueFrom: { fieldRef: { fieldPath: status.hostIP } }
+          resources:
+            requests: { cpu: 20m, memory: 32Mi }
+            limits: { cpu: 200m, memory: 96Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: root, mountPath: /host, readOnly: true, mountPropagation: HostToContainer }
+      volumes:
+        - name: root
+          hostPath: { path: / }
+---
+# mysqld-exporter: database health, connects over the private network
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dv-artur-sapashev-2135-mysqld-exporter
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: dv-artur-sapashev-2135-mysqld-exporter }
+  template:
+    metadata:
+      labels: { app: dv-artur-sapashev-2135-mysqld-exporter }
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector: { node-role.kubernetes.io/control-plane: "true" }
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: mysqld-exporter
+          image: prom/mysqld-exporter:v0.21.0
+          args: ["--mysqld.address=10.46.11.10:3306", "--mysqld.username=exporter"]
+          env:
+            - name: MYSQLD_EXPORTER_PASSWORD
+              valueFrom: { secretKeyRef: { name: dv-artur-sapashev-2135-observability, key: DB_EXPORTER_PASSWORD } }
+          ports:
+            - { name: http, containerPort: 9104 }
+          resources:
+            requests: { cpu: 20m, memory: 32Mi }
+            limits: { cpu: 200m, memory: 96Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dv-artur-sapashev-2135-mysqld-exporter
+spec:
+  selector: { app: dv-artur-sapashev-2135-mysqld-exporter }
+  ports:
+    - { name: http, port: 9104, targetPort: http }
+---
+# kube-state-metrics: replicas, restarts and HPA state
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dv-artur-sapashev-2135-kube-state-metrics
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: dv-artur-sapashev-2135-kube-state-metrics
+rules:
+  - { apiGroups: [""], resources: [pods, nodes], verbs: [list, watch] }
+  - { apiGroups: [apps], resources: [deployments], verbs: [list, watch] }
+  - { apiGroups: [autoscaling], resources: [horizontalpodautoscalers], verbs: [list, watch] }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: dv-artur-sapashev-2135-kube-state-metrics
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: dv-artur-sapashev-2135-kube-state-metrics }
+subjects:
+  - { kind: ServiceAccount, name: dv-artur-sapashev-2135-kube-state-metrics, namespace: dv-artur-sapashev-2135-ops }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dv-artur-sapashev-2135-kube-state-metrics
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: dv-artur-sapashev-2135-kube-state-metrics }
+  template:
+    metadata:
+      labels: { app: dv-artur-sapashev-2135-kube-state-metrics }
+    spec:
+      serviceAccountName: dv-artur-sapashev-2135-kube-state-metrics
+      nodeSelector: { node-role.kubernetes.io/control-plane: "true" }
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: kube-state-metrics
+          image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0
+          args: ["--resources=pods,nodes,deployments,horizontalpodautoscalers"]
+          ports:
+            - { name: http, containerPort: 8080 }
+          resources:
+            requests: { cpu: 20m, memory: 48Mi }
+            limits: { cpu: 200m, memory: 128Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dv-artur-sapashev-2135-kube-state-metrics
+spec:
+  selector: { app: dv-artur-sapashev-2135-kube-state-metrics }
+  ports:
+    - { name: http, port: 8080, targetPort: http }

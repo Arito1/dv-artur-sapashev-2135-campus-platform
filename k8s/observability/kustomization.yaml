@@ -1,0 +1,16 @@
+namespace: dv-artur-sapashev-2135-ops
+resources:
+  - secrets.yaml
+  - prometheus.yaml
+  - exporters.yaml
+  - grafana.yaml
+  - fluent-bit.yaml
+configMapGenerator:
+  - name: dv-artur-sapashev-2135-prometheus
+    files: [config/prometheus.yml, config/alerts.yml]
+  - name: dv-artur-sapashev-2135-grafana-provisioning
+    files: [config/datasources.yml, config/dashboards.yml]
+  - name: dv-artur-sapashev-2135-grafana-dashboard
+    files: [config/campus-dashboard.json]
+  - name: dv-artur-sapashev-2135-fluent-bit
+    files: [config/fluent-bit.conf]

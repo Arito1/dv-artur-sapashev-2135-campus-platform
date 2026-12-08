@@ -1,0 +1,59 @@
+# One Fluent Bit per node: pod logs -> CloudWatch Logs (variant cloud-logging-fluentbit)
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dv-artur-sapashev-2135-fluent-bit
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: dv-artur-sapashev-2135-fluent-bit
+rules:
+  - { apiGroups: [""], resources: [pods, namespaces], verbs: [get, list, watch] }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: dv-artur-sapashev-2135-fluent-bit
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: dv-artur-sapashev-2135-fluent-bit }
+subjects:
+  - { kind: ServiceAccount, name: dv-artur-sapashev-2135-fluent-bit, namespace: dv-artur-sapashev-2135-ops }
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: dv-artur-sapashev-2135-fluent-bit
+spec:
+  selector:
+    matchLabels: { app: dv-artur-sapashev-2135-fluent-bit }
+  template:
+    metadata:
+      labels: { app: dv-artur-sapashev-2135-fluent-bit }
+    spec:
+      serviceAccountName: dv-artur-sapashev-2135-fluent-bit
+      tolerations: [{ operator: Exists }]
+      securityContext:
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: fluent-bit
+          image: fluent/fluent-bit:5.2.1
+          args: ["-c", "/config/fluent-bit.conf"]
+          resources:
+            requests: { cpu: 20m, memory: 48Mi }
+            limits: { cpu: 200m, memory: 128Mi }
+          securityContext:
+            runAsUser: 0 # container log files belong to root
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: config, mountPath: /config }
+            - { name: logs, mountPath: /var/log, readOnly: true }
+            - { name: state, mountPath: /state }
+      volumes:
+        - name: config
+          configMap: { name: dv-artur-sapashev-2135-fluent-bit }
+        - name: logs
+          hostPath: { path: /var/log }
+        - name: state # remembers the read position, so a restart does not send logs twice
+          hostPath: { path: /var/lib/dv-artur-sapashev-2135-fluent-bit, type: DirectoryOrCreate }

@@ -1,0 +1,68 @@
+# Stateless: data sources and the dashboard come from git, nothing to back up.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dv-artur-sapashev-2135-grafana
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: dv-artur-sapashev-2135-grafana }
+  template:
+    metadata:
+      labels: { app: dv-artur-sapashev-2135-grafana }
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector: { node-role.kubernetes.io/control-plane: "true" }
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 472
+        runAsGroup: 472
+        fsGroup: 472
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: grafana
+          image: grafana/grafana:13.3.2
+          env:
+            - { name: GF_ANALYTICS_REPORTING_ENABLED, value: "false" }
+            - { name: GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH, value: /etc/grafana/dashboards/campus-dashboard.json }
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom: { secretKeyRef: { name: dv-artur-sapashev-2135-observability, key: GRAFANA_ADMIN_PASSWORD } }
+            - name: DB_RO_PASSWORD
+              valueFrom: { secretKeyRef: { name: dv-artur-sapashev-2135-observability, key: DB_RO_PASSWORD } }
+          ports:
+            - { name: http, containerPort: 3000 }
+          readinessProbe:
+            httpGet: { path: /api/health, port: http }
+          resources:
+            requests: { cpu: 50m, memory: 192Mi }
+            limits: { cpu: 500m, memory: 768Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: provisioning, mountPath: /etc/grafana/provisioning/datasources/datasources.yml, subPath: datasources.yml }
+            - { name: provisioning, mountPath: /etc/grafana/provisioning/dashboards/dashboards.yml, subPath: dashboards.yml }
+            - { name: dashboard, mountPath: /etc/grafana/dashboards }
+            - { name: data, mountPath: /var/lib/grafana }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: provisioning
+          configMap: { name: dv-artur-sapashev-2135-grafana-provisioning }
+        - name: dashboard
+          configMap: { name: dv-artur-sapashev-2135-grafana-dashboard }
+        - name: data
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+---
+# NodePort, but no firewall rule opens it: reachable only with ops/tunnel.sh grafana
+apiVersion: v1
+kind: Service
+metadata:
+  name: dv-artur-sapashev-2135-grafana
+spec:
+  type: NodePort
+  selector: { app: dv-artur-sapashev-2135-grafana }
+  ports:
+    - { name: http, port: 3000, targetPort: http, nodePort: 30300 }
