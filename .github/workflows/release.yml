@@ -1,0 +1,28 @@
+# Tag v*: after approval, deploy.yml gives the staging image a version tag and
+# deploys it to prod. Then a GitHub Release is published.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  prod:
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: prod # waits for an approval
+      tag: ${{ github.ref_name }}
+
+  publish:
+    needs: prod
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
