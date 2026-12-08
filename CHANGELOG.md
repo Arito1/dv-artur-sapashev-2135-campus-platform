@@ -1,0 +1,17 @@
+# Changelog
+
+Versions follow [semver](https://semver.org). Every version is a git tag, a GitHub Release and an image tag in ECR.
+
+## Unreleased
+
+- README, architecture decisions, and a script for the GitHub settings
+
+## 0.1.0 - 2026-12-08
+
+- Campus job board: company, job type and salary for every posting, and a home page with open positions
+- MySQL with `admin`, `app_rw` and `app_ro`, and a 13-character password policy
+- Terraform for the whole AWS platform
+- k3s manifests for staging and production
+- CI security gates, CD to staging, releases with approval
+- Backups, restore and password rotation without downtime
+- Prometheus, Grafana, alerts, and pod logs in CloudWatch
