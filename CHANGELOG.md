@@ -4,6 +4,10 @@ Versions follow [semver](https://semver.org). Every version is a git tag, a GitH
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-08
+
+- Filter job postings by type: `GET /api/items?job_type=internship`
+- `/staging/metrics` is closed from the internet, like `/metrics` already was
 - README, architecture decisions, and a script for the GitHub settings
 
 ## 0.1.0 - 2026-12-08
