@@ -1,1 +1,1 @@
-"""campus-app: a small, production-shaped web service for the final project."""
+"""Campus job board: a small FastAPI service that the platform in this repo runs."""

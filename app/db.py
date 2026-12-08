@@ -12,11 +12,16 @@ class Base(DeclarativeBase):
 
 
 class Item(Base):
+    """One job posting. In production the table comes from db/schema.sql, run as admin."""
+
     __tablename__ = "items"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     title: Mapped[str] = mapped_column(String(200))
     description: Mapped[str] = mapped_column(Text, default="")
+    company: Mapped[str] = mapped_column(String(120), default="")
+    job_type: Mapped[str] = mapped_column(String(20), default="part-time")
+    salary_kzt: Mapped[int | None] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC).replace(tzinfo=None))
     attachment_key: Mapped[str | None] = mapped_column(String(300), nullable=True)
     attachment_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
