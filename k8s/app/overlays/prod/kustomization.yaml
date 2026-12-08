@@ -1,0 +1,4 @@
+namespace: dv-artur-sapashev-2135-prod
+resources:
+  - ../../base
+  - ingress.yaml

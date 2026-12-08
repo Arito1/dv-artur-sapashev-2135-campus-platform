@@ -1,0 +1,18 @@
+# Same app on /staging, with its own database, DB user and secret key.
+namespace: dv-artur-sapashev-2135-staging
+resources:
+  - ../../base
+  - ingress.yaml
+patches:
+  - target: { kind: ExternalSecret }
+    patch: |-
+      - { op: replace, path: /spec/data/0/remoteRef/key, value: /dv-artur-sapashev-2135/app/secret_key_staging }
+      - { op: replace, path: /spec/data/1/remoteRef/key, value: /dv-artur-sapashev-2135/db/app_rw_staging }
+  - target: { kind: HorizontalPodAutoscaler }
+    patch: |-
+      - { op: replace, path: /spec/maxReplicas, value: 3 }
+  - target: { kind: Deployment }
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: DB_URL, value: "mysql+pymysql://app_rw_staging:${DB_PASSWORD}@10.46.11.10:3306/campus_staging" }
