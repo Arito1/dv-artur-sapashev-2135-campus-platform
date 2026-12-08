@@ -1,0 +1,59 @@
+# Deploys an image that is already in ECR.
+# - called by cd.yml (staging) and release.yml (prod)
+# - ROLLBACK: Actions -> deploy -> Run workflow -> prod + an older tag, e.g. v1.0.0
+name: deploy
+
+on:
+  workflow_call:
+    inputs:
+      environment: { type: string, required: true }
+      tag: { type: string, required: true }
+  workflow_dispatch:
+    inputs:
+      environment: { type: choice, options: [staging, prod], required: true }
+      tag: { type: string, required: true, description: "Image tag: a commit SHA or a version like v1.0.0" }
+
+permissions:
+  contents: read
+  id-token: write # short-lived AWS credentials through OIDC
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }} # prod waits for an approval
+    concurrency: deploy-${{ inputs.environment }}
+    env:
+      TAG: ${{ inputs.tag }}
+      TARGET: ${{ inputs.environment }}
+      INSTANCE: ${{ vars.SERVER_INSTANCE }}
+      APP_URL: ${{ vars.APP_URL }}
+      ECR_REPO: ${{ vars.ECR_REPO }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      # Release: the image tested on staging gets the version tag. Nothing is rebuilt.
+      - if: github.ref_type == 'tag'
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+      - if: github.ref_type == 'tag'
+        run: |
+          docker manifest inspect "$ECR_REPO:$TAG" > /dev/null 2>&1 ||
+            docker buildx imagetools create --tag "$ECR_REPO:$TAG" "$ECR_REPO:$GITHUB_SHA"
+      - name: Deploy through SSM
+        run: |
+          id=$(aws ssm send-command --document-name dv-artur-sapashev-2135-deploy --instance-ids "$INSTANCE" \
+            --parameters "Environment=$TARGET,ImageTag=$TAG,GitSha=$GITHUB_SHA" --query Command.CommandId --output text)
+          status=Pending
+          while [[ "$status" =~ ^(Pending|InProgress|Delayed)$ ]]; do
+            sleep 5
+            status=$(aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE" --query Status --output text || echo Pending)
+          done
+          aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE" --query '[StandardOutputContent,StandardErrorContent]' --output text
+          [ "$status" = Success ]
+      - name: Check the result from outside
+        run: |
+          if [ "$TARGET" = staging ]; then APP_URL="$APP_URL/staging"; fi
+          bash ops/healthcheck.sh "$APP_URL"
+          curl -sf "$APP_URL/info" | grep -F "\"version\":\"$TAG\""

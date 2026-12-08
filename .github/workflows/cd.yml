@@ -1,0 +1,36 @@
+# Merge to main: build -> push to ECR with the commit SHA as the tag -> deploy to staging.
+name: cd
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      IMAGE: ${{ vars.ECR_REPO }}:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+      - name: Build and push, unless this commit is already in ECR
+        run: |
+          if docker manifest inspect "$IMAGE" > /dev/null 2>&1; then echo "already pushed"; exit 0; fi
+          docker build --build-arg "GIT_SHA=$GITHUB_SHA" -t "$IMAGE" .
+          docker push "$IMAGE"
+
+  staging:
+    needs: build
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: staging
+      tag: ${{ github.sha }}
