@@ -1,0 +1,43 @@
+#!/bin/bash
+# First boot of every VM. Log: /var/log/cloud-init-output.log
+set -euo pipefail
+export HOME=/root
+
+cat > /etc/campus.env <<'ENV'
+PREFIX=${prefix}
+AWS_REGION=${region}
+AWS_DEFAULT_REGION=${region}
+SERVER_IP=${server_ip}
+PRIVATE_CIDR=${private_cidr}
+VPC_CIDR=${vpc_cidr}
+K3S_VERSION=${k3s_version}
+ECR_REPO=${ecr_repo}
+UPLOADS_BUCKET=${uploads_bucket}
+BACKUP_BUCKET=${backup_bucket}
+ENV
+# every script that sources this file gets exported variables
+sed -i 's/^/export /' /etc/campus.env
+
+%{ if role == "k3s-server" ~}
+# NAT for the private subnet. Done first, because the other VMs wait for it.
+cat > /etc/sysctl.d/90-nat.conf <<< 'net.ipv4.ip_forward = 1'
+sysctl -q --system
+cat > /etc/systemd/system/campus-nat.service <<'UNIT'
+[Unit]
+Description=NAT for the private subnet
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/iptables -t nat -A POSTROUTING -s ${private_cidr} ! -d ${vpc_cidr} -j MASQUERADE
+ExecStop=/usr/sbin/iptables -t nat -D POSTROUTING -s ${private_cidr} ! -d ${vpc_cidr} -j MASQUERADE
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl enable --now campus-nat
+%{ endif ~}
+
+until curl -sf -m 5 -o /dev/null https://github.com; do echo "waiting for internet"; sleep 5; done
+git clone --quiet --branch ${repo_ref} https://github.com/${github_repo}.git /opt/campus-platform
+exec bash /opt/campus-platform/infra/bootstrap/${role}.sh

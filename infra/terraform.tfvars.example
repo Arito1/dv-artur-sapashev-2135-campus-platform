@@ -1,0 +1,4 @@
+# cp terraform.tfvars.example terraform.tfvars   (the copy is git-ignored)
+github_repo         = "OWNER/dv-artur-sapashev-2135-campus-platform"
+github_oidc_subject = "repo:OWNER/dv-artur-sapashev-2135-campus-platform"
+budget_email        = "you@example.com"
