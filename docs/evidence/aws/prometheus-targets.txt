@@ -1,0 +1,13 @@
+app prod http://10.42.0.24:8000/metrics up
+app prod http://10.42.0.25:8000/metrics up
+app prod http://10.42.0.26:8000/metrics up
+app prod http://10.42.0.27:8000/metrics up
+app prod http://10.42.0.30:8000/metrics up
+app prod http://10.42.0.32:8000/metrics up
+app staging http://10.42.0.22:8000/metrics up
+app staging http://10.42.0.28:8000/metrics up
+kube-state-metrics  http://dv-artur-sapashev-2135-kube-state-metrics:8080/metrics up
+mysql  http://dv-artur-sapashev-2135-mysqld-exporter:9104/metrics up
+node dv-artur-sapashev-2135-agent http://10.46.11.20:9100/metrics up
+node dv-artur-sapashev-2135-server http://10.46.1.10:9100/metrics up
+node-db dv-artur-sapashev-2135-db http://10.46.11.10:9100/metrics up

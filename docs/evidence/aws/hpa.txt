@@ -1,0 +1,47 @@
+load: 24 threads on /api/items for 150 s, sent from the database VM to the ingress
+== before
+12:22:08
+dv-artur-sapashev-2135-app   Deployment/dv-artur-sapashev-2135-app   cpu: 11%/70%   2     6     3     42m
+dv-artur-sapashev-2135-app-f64cd5bcf-7d2d4 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-jjx9v 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-sl26d 1/1 Running dv-artur-sapashev-2135-agent
+
+12:23:02
+dv-artur-sapashev-2135-app   Deployment/dv-artur-sapashev-2135-app   cpu: 191%/70%   2     6     3     43m
+dv-artur-sapashev-2135-app-f64cd5bcf-7d2d4 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-cc8tc 1/1 Running dv-artur-sapashev-2135-agent
+dv-artur-sapashev-2135-app-f64cd5bcf-jjx9v 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-m9mmv 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-sl26d 1/1 Running dv-artur-sapashev-2135-agent
+dv-artur-sapashev-2135-app-f64cd5bcf-x7qmx 1/1 Running dv-artur-sapashev-2135-agent
+
+12:23:45
+dv-artur-sapashev-2135-app   Deployment/dv-artur-sapashev-2135-app   cpu: 405%/70%   2     6     6     44m
+dv-artur-sapashev-2135-app-f64cd5bcf-7d2d4 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-cc8tc 1/1 Running dv-artur-sapashev-2135-agent
+dv-artur-sapashev-2135-app-f64cd5bcf-jjx9v 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-m9mmv 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-sl26d 1/1 Running dv-artur-sapashev-2135-agent
+dv-artur-sapashev-2135-app-f64cd5bcf-x7qmx 1/1 Running dv-artur-sapashev-2135-agent
+
+12:24:29
+dv-artur-sapashev-2135-app   Deployment/dv-artur-sapashev-2135-app   cpu: 289%/70%   2     6     6     44m
+dv-artur-sapashev-2135-app-f64cd5bcf-7d2d4 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-cc8tc 1/1 Running dv-artur-sapashev-2135-agent
+dv-artur-sapashev-2135-app-f64cd5bcf-jjx9v 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-m9mmv 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-sl26d 1/1 Running dv-artur-sapashev-2135-agent
+dv-artur-sapashev-2135-app-f64cd5bcf-x7qmx 1/1 Running dv-artur-sapashev-2135-agent
+
+http://10.46.1.10/api/items for 150s: {200: 77213}
+
+== after the load
+12:24:56
+dv-artur-sapashev-2135-app   Deployment/dv-artur-sapashev-2135-app   cpu: 330%/70%   2     6     6     45m
+dv-artur-sapashev-2135-app-f64cd5bcf-7d2d4 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-cc8tc 1/1 Running dv-artur-sapashev-2135-agent
+dv-artur-sapashev-2135-app-f64cd5bcf-jjx9v 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-m9mmv 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-sl26d 1/1 Running dv-artur-sapashev-2135-agent
+dv-artur-sapashev-2135-app-f64cd5bcf-x7qmx 1/1 Running dv-artur-sapashev-2135-agent
+

@@ -8,7 +8,7 @@ The app started from the [course template](https://github.com/weeebdev-edu/css40
 
 - Report: [docs/REPORT.md](docs/REPORT.md)
 - Decisions: [docs/adr](docs/adr)
-- Demo video: _added before the defence_
+- Demo video, 5 minutes: [watch on Google Drive](https://drive.google.com/file/d/11PN1qrRjeQzEO9OIw86YvucRRISVtrIz/view?usp=sharing)
 
 ## Architecture
 

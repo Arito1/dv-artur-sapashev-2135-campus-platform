@@ -1,0 +1,41 @@
+NAMESPACE                        NAME                                                         READY   UP-TO-DATE   AVAILABLE   AGE
+dv-artur-sapashev-2135-ops       deployment.apps/dv-artur-sapashev-2135-eso                   1/1     1            1           75m
+dv-artur-sapashev-2135-ops       deployment.apps/dv-artur-sapashev-2135-eso-cert-controller   1/1     1            1           75m
+dv-artur-sapashev-2135-ops       deployment.apps/dv-artur-sapashev-2135-eso-webhook           1/1     1            1           75m
+dv-artur-sapashev-2135-ops       deployment.apps/dv-artur-sapashev-2135-grafana               1/1     1            1           74m
+dv-artur-sapashev-2135-ops       deployment.apps/dv-artur-sapashev-2135-kube-state-metrics    1/1     1            1           74m
+dv-artur-sapashev-2135-ops       deployment.apps/dv-artur-sapashev-2135-mysqld-exporter       1/1     1            1           74m
+dv-artur-sapashev-2135-ops       deployment.apps/dv-artur-sapashev-2135-prometheus            1/1     1            1           74m
+dv-artur-sapashev-2135-prod      deployment.apps/dv-artur-sapashev-2135-app                   2/2     2            2           54m
+dv-artur-sapashev-2135-staging   deployment.apps/dv-artur-sapashev-2135-app                   2/2     2            2           71m
+kube-system                      deployment.apps/coredns                                      1/1     1            1           75m
+kube-system                      deployment.apps/local-path-provisioner                       1/1     1            1           75m
+kube-system                      deployment.apps/metrics-server                               1/1     1            1           75m
+kube-system                      deployment.apps/traefik                                      1/1     1            1           74m
+
+NAMESPACE                        NAME                                                TYPE           CLUSTER-IP      EXTERNAL-IP              PORT(S)                      AGE
+default                          service/kubernetes                                  ClusterIP      10.43.0.1       <none>                   443/TCP                      75m
+dv-artur-sapashev-2135-ops       service/dv-artur-sapashev-2135-eso-webhook          ClusterIP      10.43.190.84    <none>                   443/TCP                      75m
+dv-artur-sapashev-2135-ops       service/dv-artur-sapashev-2135-grafana              NodePort       10.43.149.250   <none>                   3000:30300/TCP               74m
+dv-artur-sapashev-2135-ops       service/dv-artur-sapashev-2135-kube-state-metrics   ClusterIP      10.43.106.226   <none>                   8080/TCP                     74m
+dv-artur-sapashev-2135-ops       service/dv-artur-sapashev-2135-mysqld-exporter      ClusterIP      10.43.103.21    <none>                   9104/TCP                     74m
+dv-artur-sapashev-2135-ops       service/dv-artur-sapashev-2135-prometheus           NodePort       10.43.1.38      <none>                   9090:30900/TCP               74m
+dv-artur-sapashev-2135-prod      service/dv-artur-sapashev-2135-app                  ClusterIP      10.43.133.255   <none>                   80/TCP                       54m
+dv-artur-sapashev-2135-staging   service/dv-artur-sapashev-2135-app                  ClusterIP      10.43.211.162   <none>                   80/TCP                       71m
+kube-system                      service/kube-dns                                    ClusterIP      10.43.0.10      <none>                   53/UDP,53/TCP,9153/TCP       75m
+kube-system                      service/metrics-server                              ClusterIP      10.43.147.158   <none>                   443/TCP                      75m
+kube-system                      service/traefik                                     LoadBalancer   10.43.12.85     10.46.1.10,10.46.11.20   80:32418/TCP,443:30522/TCP   74m
+
+NAMESPACE                        NAME                                                               CLASS     HOSTS   ADDRESS                  PORTS   AGE
+dv-artur-sapashev-2135-prod      ingress.networking.k8s.io/dv-artur-sapashev-2135-app               traefik   *       10.46.1.10,10.46.11.20   80      54m
+dv-artur-sapashev-2135-prod      ingress.networking.k8s.io/dv-artur-sapashev-2135-metrics-blocked   traefik   *       10.46.1.10,10.46.11.20   80      54m
+dv-artur-sapashev-2135-staging   ingress.networking.k8s.io/dv-artur-sapashev-2135-app               traefik   *       10.46.1.10,10.46.11.20   80      71m
+dv-artur-sapashev-2135-staging   ingress.networking.k8s.io/dv-artur-sapashev-2135-metrics-blocked   traefik   *       10.46.1.10,10.46.11.20   80      47m
+
+NAMESPACE                        NAME                                                             REFERENCE                               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+dv-artur-sapashev-2135-prod      horizontalpodautoscaler.autoscaling/dv-artur-sapashev-2135-app   Deployment/dv-artur-sapashev-2135-app   cpu: 3%/70%   2         6         2          54m
+dv-artur-sapashev-2135-staging   horizontalpodautoscaler.autoscaling/dv-artur-sapashev-2135-app   Deployment/dv-artur-sapashev-2135-app   cpu: 3%/70%   2         3         2          71m
+
+NAMESPACE                    NAME                                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+dv-artur-sapashev-2135-ops   persistentvolumeclaim/dv-artur-sapashev-2135-prometheus   Bound    pvc-2bfe5649-8f3c-4ebc-810d-6a90e667f0e4   5Gi        RWO            local-path     <unset>                 74m
+

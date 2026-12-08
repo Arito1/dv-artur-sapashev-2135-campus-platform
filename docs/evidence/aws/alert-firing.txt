@@ -1,0 +1,20 @@
+{
+    "status": "success",
+    "data": {
+        "alerts": [
+            {
+                "labels": {
+                    "alertname": "HighErrorRate",
+                    "env": "staging",
+                    "severity": "critical"
+                },
+                "annotations": {
+                    "summary": "staging: 100.0% of requests fail with 5xx (limit 4%)"
+                },
+                "state": "firing",
+                "activeAt": "2026-12-08T12:29:00.892497495Z",
+                "value": "1e+02"
+            }
+        ]
+    }
+}

@@ -1,0 +1,28 @@
+2026-12-08 12:13:31 UTC
+/dv-artur-sapashev-2135/db/app_rw	SecureString	1
+1/3 new password -> Parameter Store and MySQL (the old one still works)
+parameter version: 2
+
+2/3 Parameter Store -> Kubernetes Secret -> app pods
+externalsecret.external-secrets.io/dv-artur-sapashev-2135-app annotated
+deployment.apps/dv-artur-sapashev-2135-app restarted
+Waiting for deployment "dv-artur-sapashev-2135-app" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "dv-artur-sapashev-2135-app" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "dv-artur-sapashev-2135-app" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "dv-artur-sapashev-2135-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "dv-artur-sapashev-2135-app" rollout to finish: 1 old replicas are pending termination...
+deployment "dv-artur-sapashev-2135-app" successfully rolled out
+
+3/3 the old password stops working
+old password of app_rw discarded
+
+/dv-artur-sapashev-2135/db/app_rw	SecureString	2
+
+load during the rotation (/info and /api/items, the second one reads MySQL):
+target none, 111 s, finished 2026-12-08 12:15:19 UTC
+  v0.2.0: 2232 requests answered
+total 2232, errors 0
+
+OK    /healthz  {"status":"ok"}
+OK    /readyz  {"ready":true,"checks":{"db":true,"storage":true}}
+OK    /info  {"app":"Campus job board","owner":"Artur Sapashev (dv-artur-sapashev-2135)","version":"v0.2.0","git_sha":"fbb0931e8430d2a8e3644892a079bd686e94d818","hostname":"dv-artur-sapashev-2135-app-f64cd5bcf-sl26d","db_engine":"mysql","storage_backend":"s3"}

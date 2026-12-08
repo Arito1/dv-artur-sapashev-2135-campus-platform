@@ -1,0 +1,17 @@
+$ backup.sh on the DB VM
+backup OK: s3://dv-artur-sapashev-2135-backups-533206544180/mysql/campus/campus-20261208T121252Z.sql.gz (979 bytes)
+36 2 * * * root bash /opt/campus-platform/ops/backup.sh 2>&1 | logger -t campus-backup
+
+$ aws s3 ls (from the laptop)
+2026-12-08 17:12:55        979 mysql/campus/campus-20261208T121252Z.sql.gz
+$ delete all jobs in the database
+jobs_after_delete
+0
+
+API: []
+$ restore.sh --yes latest
+restore OK: mysql/campus/campus-20261208T121252Z.sql.gz -> campus (3 jobs)
+
+API: [{"title":"Library assistant","description":"","company":"Campus library","job_type":"part-time","salary_kzt":90000,"id":1,"created_at":"2026-12-08T11:42:01","attachment_name":null},{"title":"DevOps intern","description":"","company":"IT department","job_type":"internship","salary_kzt":150000,"id":2,"created_at":"2026-12-08T11:42:01","attachment_name":null},{"title":"Lab technician","description":"","company":"Computer lab","job_type":"full-time","salary_kzt":260000,"id":3,"created_at":"2026-12-08T11:42:02","attachment_name":null}]
+$ lifecycle
+dv-artur-sapashev-2135-expire-backups	Enabled	30	1

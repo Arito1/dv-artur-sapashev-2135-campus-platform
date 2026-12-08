@@ -1,0 +1,39 @@
+2026-12-08 12:25:19 UTC
+load: 6 threads on /api/items for 120 s, sent from the database VM to the ingress
+== before
+dv-artur-sapashev-2135-agent Ready
+dv-artur-sapashev-2135-server Ready
+dv-artur-sapashev-2135-app-f64cd5bcf-7d2d4 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-cc8tc 1/1 Running dv-artur-sapashev-2135-agent
+dv-artur-sapashev-2135-app-f64cd5bcf-jjx9v 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-m9mmv 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-sl26d 1/1 Running dv-artur-sapashev-2135-agent
+dv-artur-sapashev-2135-app-f64cd5bcf-x7qmx 1/1 Running dv-artur-sapashev-2135-agent
+
+== kubectl drain dv-artur-sapashev-2135-agent
+node/dv-artur-sapashev-2135-agent cordoned
+pod/dv-artur-sapashev-2135-eso-webhook-794d474db-p6r7z evicted
+pod/dv-artur-sapashev-2135-eso-69d95c8c74-z5x5q evicted
+pod/dv-artur-sapashev-2135-app-f64cd5bcf-sl26d evicted
+pod/dv-artur-sapashev-2135-app-f64cd5bcf-cc8tc evicted
+pod/dv-artur-sapashev-2135-app-55f6969557-cf9jb evicted
+pod/dv-artur-sapashev-2135-app-f64cd5bcf-x7qmx evicted
+node/dv-artur-sapashev-2135-agent drained
+dv-artur-sapashev-2135-agent Ready,SchedulingDisabled
+dv-artur-sapashev-2135-server Ready
+dv-artur-sapashev-2135-app-f64cd5bcf-2hxmr 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-7d2d4 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-c87vh 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-jjx9v 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-m9mmv 1/1 Running dv-artur-sapashev-2135-server
+dv-artur-sapashev-2135-app-f64cd5bcf-r5sw7 1/1 Running dv-artur-sapashev-2135-server
+
+== load result
+http://10.46.1.10/api/items for 120s: {200: 22931}
+
+== kubectl uncordon
+node/dv-artur-sapashev-2135-agent uncordoned
+dv-artur-sapashev-2135-agent Ready
+dv-artur-sapashev-2135-server Ready
+all pods running
+
