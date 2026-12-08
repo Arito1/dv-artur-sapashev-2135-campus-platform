@@ -98,6 +98,13 @@ def test_job_fields_and_home_page(client):
     assert client.post("/api/items", json={"title": "x", "job_type": "volunteer"}).status_code == 422
 
 
+def test_filter_by_job_type(client):
+    for job_type in ("part-time", "internship"):
+        client.post("/api/items", json={"title": job_type, "job_type": job_type})
+    assert [j["title"] for j in client.get("/api/items?job_type=internship").json()] == ["internship"]
+    assert client.get("/api/items?job_type=volunteer").status_code == 422
+
+
 def test_request_id_is_on_every_log_line(client, capsys):
     import json
     import logging

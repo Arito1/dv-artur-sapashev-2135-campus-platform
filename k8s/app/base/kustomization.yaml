@@ -4,6 +4,7 @@ resources:
   - scaling.yaml
   - secrets.yaml
   - networkpolicy.yaml
+  - block.yaml
 configMapGenerator:
   # the generated name ends with a hash, so a config change restarts the pods
   - name: dv-artur-sapashev-2135-app
