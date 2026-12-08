@@ -1,0 +1,14 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    url: http://dv-artur-sapashev-2135-prometheus:9090
+    isDefault: true
+  - name: MySQL (app_ro)
+    uid: mysql
+    type: mysql
+    url: 10.46.11.10:3306
+    user: app_ro
+    jsonData: { database: campus }
+    secureJsonData: { password: $DB_RO_PASSWORD }

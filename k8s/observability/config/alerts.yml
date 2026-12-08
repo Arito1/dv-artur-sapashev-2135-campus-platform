@@ -1,0 +1,36 @@
+# Health checks are left out: they always succeed and would hide real errors.
+groups:
+  - name: dv-artur-sapashev-2135
+    rules:
+      - alert: HighErrorRate # variant alert_error_rate_pct = 4
+        expr: |
+          100 * sum by (env) (rate(http_requests_total{job="app",status=~"5..",route!~"/healthz|/readyz|/metrics"}[2m]))
+              / sum by (env) (rate(http_requests_total{job="app",route!~"/healthz|/readyz|/metrics"}[2m])) > 4
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "{{ $labels.env }}: {{ $value | printf \"%.1f\" }}% of requests fail with 5xx (limit 4%)" }
+
+      - alert: HighLatencyP95 # variant alert_p95_ms = 600
+        expr: |
+          1000 * histogram_quantile(0.95, sum by (env, le) (
+            rate(http_request_duration_seconds_bucket{job="app",route!~"/healthz|/readyz|/metrics"}[5m]))) > 600
+        for: 2m
+        labels: { severity: warning }
+        annotations: { summary: "{{ $labels.env }}: p95 latency is {{ $value | printf \"%.0f\" }} ms (limit 600 ms)" }
+
+      - alert: MySQLDown
+        expr: mysql_up == 0 or up{job="mysql"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "MySQL does not answer" }
+
+      - alert: PodRestarting
+        expr: increase(kube_pod_container_status_restarts_total{namespace=~"dv-artur-sapashev-2135-.*"}[15m]) > 2
+        labels: { severity: warning }
+        annotations: { summary: "{{ $labels.pod }} restarted more than twice in 15 minutes" }
+
+      - alert: DiskAlmostFull
+        expr: 100 * node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 15
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "{{ $labels.node }}: less than 15% of the disk is free" }
