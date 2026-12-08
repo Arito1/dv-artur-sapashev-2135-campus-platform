@@ -26,11 +26,3 @@ spec:
           - path: /metrics
             pathType: Prefix
             backend: { service: { name: dv-artur-sapashev-2135-app, port: { name: http } } }
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: dv-artur-sapashev-2135-block
-spec:
-  ipAllowList:
-    sourceRange: [127.0.0.1/32] # nobody outside Traefik itself: everyone gets 403

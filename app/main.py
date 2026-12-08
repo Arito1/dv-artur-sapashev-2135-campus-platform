@@ -27,11 +27,14 @@ HOSTNAME = socket.gethostname()
 BUCKETS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.4, 0.6, 0.8, 1, 2.5, 5, 10)
 
 
+JobType = Literal["part-time", "full-time", "internship"]
+
+
 class ItemIn(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     description: str = Field(default="", max_length=5000)
     company: str = Field(default="", max_length=120)
-    job_type: Literal["part-time", "full-time", "internship"] = "part-time"
+    job_type: JobType = "part-time"
     salary_kzt: int | None = Field(default=None, ge=0, le=100_000_000)
 
 
@@ -161,9 +164,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return Response(generate_latest(registry), media_type=CONTENT_TYPE_LATEST)
 
     @app.get("/api/items", response_model=list[ItemOut])
-    def list_items(limit: int = Query(20, ge=1, le=100), offset: int = Query(0, ge=0)):
+    def list_items(limit: int = Query(20, ge=1, le=100), offset: int = Query(0, ge=0), job_type: JobType | None = None):
+        query = select(Item).order_by(Item.id).limit(limit).offset(offset)
+        if job_type:
+            query = query.where(Item.job_type == job_type)
         with db.session() as s:
-            rows = s.scalars(select(Item).order_by(Item.id).limit(limit).offset(offset)).all()
+            rows = s.scalars(query).all()
             return [to_out(i) for i in rows]
 
     @app.post("/api/items", response_model=ItemOut, status_code=201)

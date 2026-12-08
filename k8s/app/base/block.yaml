@@ -1,0 +1,8 @@
+# Used by the overlays to close /metrics: it is for Prometheus inside the cluster, not for the internet.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: dv-artur-sapashev-2135-block
+spec:
+  ipAllowList:
+    sourceRange: [127.0.0.1/32] # nobody outside Traefik itself: everyone gets 403
