@@ -1,0 +1,121 @@
+== destroy, 20:00:47 to 20:04:40 UTC
+aws_budgets_budget.monthly: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.all["nodes"]: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.web["80"]: Destruction complete after 0s
+aws_s3_bucket_server_side_encryption_configuration.this["backups"]: Destruction complete after 0s
+aws_iam_role_policy.github: Destruction complete after 0s
+aws_s3_bucket_server_side_encryption_configuration.this["uploads"]: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.all["db"]: Destruction complete after 1s
+aws_s3_bucket_public_access_block.this["backups"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.db["mysql"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.db["node-exporter"]: Destruction complete after 1s
+aws_s3_bucket_public_access_block.this["uploads"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.nodes_self: Destruction complete after 1s
+aws_s3_bucket_lifecycle_configuration.backups: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.web["443"]: Destruction complete after 0s
+aws_iam_role.github: Destruction complete after 1s
+aws_s3_bucket_versioning.this["backups"]: Destruction complete after 1s
+aws_s3_bucket_versioning.this["uploads"]: Destruction complete after 1s
+aws_ssm_document.deploy: Destruction complete after 1s
+aws_vpc_endpoint.s3: Destruction complete after 11s
+aws_instance.private["db"]: Destruction complete after 30s
+aws_instance.private["k3s-agent"]: Destruction complete after 1m42s
+aws_route_table_association.private: Destruction complete after 1s
+aws_security_group.db: Destruction complete after 1s
+aws_eip.server: Destruction complete after 1s
+aws_route_table.private: Destruction complete after 1s
+aws_instance.server: Destruction complete after 1m53s
+aws_ssm_parameter.secret["app/secret_key_staging"]: Destruction complete after 1s
+aws_iam_role_policy.vm["db"]: Destruction complete after 1s
+aws_security_group.ingress: Destruction complete after 1s
+aws_ssm_parameter.secret["app/secret_key"]: Destruction complete after 1s
+aws_ssm_parameter.secret["db/app_ro"]: Destruction complete after 1s
+aws_security_group.nodes: Destruction complete after 1s
+aws_ssm_parameter.secret["db/app_rw_staging"]: Destruction complete after 1s
+aws_ssm_parameter.secret["db/app_rw"]: Destruction complete after 0s
+aws_ssm_parameter.secret["db/admin"]: Destruction complete after 1s
+aws_ssm_parameter.secret["k3s/token"]: Destruction complete after 1s
+aws_route_table_association.public: Destruction complete after 0s
+aws_iam_role_policy.vm["node"]: Destruction complete after 0s
+aws_ssm_parameter.secret["db/exporter"]: Destruction complete after 1s
+aws_ssm_parameter.secret["grafana/admin"]: Destruction complete after 0s
+aws_iam_instance_profile.vm["node"]: Destruction complete after 1s
+aws_iam_instance_profile.vm["db"]: Destruction complete after 1s
+aws_subnet.public: Destruction complete after 1s
+aws_route_table.public: Destruction complete after 1s
+aws_subnet.private: Destruction complete after 1s
+aws_iam_role.vm["node"]: Destruction complete after 1s
+aws_iam_role.vm["db"]: Destruction complete after 1s
+aws_internet_gateway.main: Destruction complete after 1s
+aws_cloudwatch_log_group.pods: Destruction complete after 0s
+aws_s3_bucket.this["uploads"]: Destruction complete after 1s
+aws_ecr_repository.app: Destruction complete after 1s
+aws_vpc.main: Destruction complete after 1s
+aws_s3_bucket.this["backups"]: Destruction complete after 2s
+Apply complete! Resources: 0 added, 0 changed, 53 destroyed.
+After destroy, eu-north-1:
+running or stopped VMs: 0
+volumes: 0
+elastic IPs: 0
+project VPCs: 0
+project buckets: dv-artur-sapashev-2135-tfstate-533206544180
+SSM parameters: 0
+
+== apply, 20:05:30 to 20:06:44 UTC
+aws_ecr_repository.app: Creation complete after 1s [id=dv-artur-sapashev-2135-app]
+aws_ssm_parameter.secret["grafana/admin"]: Creation complete after 1s [id=/dv-artur-sapashev-2135/grafana/admin]
+aws_ssm_parameter.secret["db/admin"]: Creation complete after 1s [id=/dv-artur-sapashev-2135/db/admin]
+aws_cloudwatch_log_group.pods: Creation complete after 2s [id=/dv-artur-sapashev-2135/pods]
+aws_ssm_parameter.secret["db/app_rw"]: Creation complete after 2s [id=/dv-artur-sapashev-2135/db/app_rw]
+aws_ssm_parameter.secret["db/exporter"]: Creation complete after 2s [id=/dv-artur-sapashev-2135/db/exporter]
+aws_ssm_document.deploy: Creation complete after 2s [id=dv-artur-sapashev-2135-deploy]
+aws_ssm_parameter.secret["app/secret_key"]: Creation complete after 1s [id=/dv-artur-sapashev-2135/app/secret_key]
+aws_ssm_parameter.secret["db/app_ro"]: Creation complete after 1s [id=/dv-artur-sapashev-2135/db/app_ro]
+aws_ssm_parameter.secret["app/secret_key_staging"]: Creation complete after 1s [id=/dv-artur-sapashev-2135/app/secret_key_staging]
+aws_ssm_parameter.secret["db/app_rw_staging"]: Creation complete after 1s [id=/dv-artur-sapashev-2135/db/app_rw_staging]
+aws_ssm_parameter.secret["k3s/token"]: Creation complete after 0s [id=/dv-artur-sapashev-2135/k3s/token]
+aws_vpc.main: Creation complete after 4s [id=vpc-0c889b6696319ee23]
+aws_internet_gateway.main: Creation complete after 1s [id=igw-0849c85f7963adf44]
+aws_s3_bucket.this["uploads"]: Creation complete after 3s [id=dv-artur-sapashev-2135-uploads-533206544180]
+aws_subnet.public: Creation complete after 1s [id=subnet-0fbcf205832f0d40a]
+aws_subnet.private: Creation complete after 1s [id=subnet-06b27f97a49121364]
+aws_s3_bucket.this["backups"]: Creation complete after 3s [id=dv-artur-sapashev-2135-backups-533206544180]
+aws_s3_bucket_public_access_block.this["backups"]: Creation complete after 1s [id=dv-artur-sapashev-2135-backups-533206544180]
+aws_s3_bucket_public_access_block.this["uploads"]: Creation complete after 1s [id=dv-artur-sapashev-2135-uploads-533206544180]
+aws_s3_bucket_server_side_encryption_configuration.this["backups"]: Creation complete after 1s [id=dv-artur-sapashev-2135-backups-533206544180]
+aws_s3_bucket_server_side_encryption_configuration.this["uploads"]: Creation complete after 1s [id=dv-artur-sapashev-2135-uploads-533206544180]
+aws_route_table.public: Creation complete after 2s [id=rtb-070e9751f70e1dcf2]
+aws_security_group.nodes: Creation complete after 3s [id=sg-05fdfaa935826350a]
+aws_security_group.db: Creation complete after 3s [id=sg-0a411007bf92a5e44]
+aws_security_group.ingress: Creation complete after 3s [id=sg-0cd76c0bd31e6592a]
+aws_vpc_security_group_ingress_rule.db["node-exporter"]: Creation complete after 0s [id=sgr-00772dfa04ab3fcb2]
+aws_vpc_security_group_ingress_rule.nodes_self: Creation complete after 0s [id=sgr-08f7c45c3aa198075]
+aws_s3_bucket_versioning.this["uploads"]: Creation complete after 2s [id=dv-artur-sapashev-2135-uploads-533206544180]
+aws_vpc_security_group_ingress_rule.db["mysql"]: Creation complete after 0s [id=sgr-0e07e4bad000d779c]
+aws_iam_role.vm["node"]: Creation complete after 1s [id=dv-artur-sapashev-2135-node]
+aws_route_table_association.public: Creation complete after 0s [id=rtbassoc-008014c0b5b687189]
+aws_vpc_security_group_egress_rule.all["nodes"]: Creation complete after 0s [id=sgr-0b06d8280ccead9e0]
+aws_iam_role.vm["db"]: Creation complete after 1s [id=dv-artur-sapashev-2135-db]
+aws_vpc_security_group_egress_rule.all["db"]: Creation complete after 1s [id=sgr-06cf4f21ac09d0b96]
+aws_vpc_security_group_ingress_rule.web["443"]: Creation complete after 1s [id=sgr-0cab836046e24b889]
+aws_vpc_security_group_ingress_rule.web["80"]: Creation complete after 1s [id=sgr-0341e43beb5f6b4f7]
+aws_s3_bucket_versioning.this["backups"]: Creation complete after 2s [id=dv-artur-sapashev-2135-backups-533206544180]
+aws_iam_role_policy.vm["node"]: Creation complete after 1s [id=dv-artur-sapashev-2135-node:dv-artur-sapashev-2135-node]
+aws_iam_role_policy.vm["db"]: Creation complete after 1s [id=dv-artur-sapashev-2135-db:dv-artur-sapashev-2135-db]
+aws_budgets_budget.monthly: Creation complete after 12s [id=533206544180:dv-artur-sapashev-2135-monthly]
+aws_iam_instance_profile.vm["node"]: Creation complete after 8s [id=dv-artur-sapashev-2135-node]
+aws_iam_instance_profile.vm["db"]: Creation complete after 8s [id=dv-artur-sapashev-2135-db]
+aws_instance.server: Creation complete after 14s [id=i-07031f35d710c8ca0]
+aws_route_table.private: Creation complete after 2s [id=rtb-03e07725b8ca9a5d9]
+aws_route_table_association.private: Creation complete after 0s [id=rtbassoc-0538d6df52b79d5f5]
+aws_eip.server: Creation complete after 2s [id=eipalloc-0936410005afa2a7c]
+aws_vpc_endpoint.s3: Creation complete after 7s [id=vpce-03c9e241eb9514f1b]
+aws_instance.private["k3s-agent"]: Creation complete after 14s [id=i-02af57bc9f8d5c06f]
+aws_instance.private["db"]: Creation complete after 14s [id=i-0be88385dc256e748]
+aws_s3_bucket_lifecycle_configuration.backups: Creation complete after 57s [id=dv-artur-sapashev-2135-backups-533206544180]
+
+== second apply, after the import of the shared OIDC provider
+aws_iam_role.github: Creation complete after 2s [id=dv-artur-sapashev-2135-github-cd]
+aws_iam_role_policy.github: Creation complete after 0s [id=dv-artur-sapashev-2135-github-cd:dv-artur-sapashev-2135-github-cd]
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+url = "http://13.63.205.111"

@@ -1,0 +1,40 @@
+2026-12-08 12:15:57 UTC
+$ from the laptop
+10.46.11.10:3306 FAILED (timeout or refused)
+13.51.202.145:3306 FAILED (timeout or refused)
+13.51.202.145:22 FAILED (timeout or refused)
+13.51.202.145:6443 FAILED (timeout or refused)
+13.51.202.145:30300 FAILED (timeout or refused)
+13.51.202.145:80 open
+
+$ security group rules
+sg-0dda43de279c21a77	tcp	80	80	0.0.0.0/0	None	Public web traffic, and outbound web traffic of the private subnet on its way to NAT
+sg-06cbfac7043d25fe1	tcp	3306	3306	None	sg-0b843396a14506886	mysql from k3s nodes
+sg-0dda43de279c21a77	tcp	443	443	0.0.0.0/0	None	Public web traffic, and outbound web traffic of the private subnet on its way to NAT
+sg-0b843396a14506886	-1	-1	-1	None	sg-0b843396a14506886	k3s API 6443, flannel VXLAN 8472, kubelet 10250, node-exporter 9100
+sg-06cbfac7043d25fe1	tcp	9100	9100	None	sg-0b843396a14506886	node-exporter from k3s nodes
+
+$ subnets and VMs
+dv-artur-sapashev-2135-private	10.46.11.0/24	False
+dv-artur-sapashev-2135-public	10.46.1.0/24	False
+dv-artur-sapashev-2135-k3s-agent	t3.small	10.46.11.20	None
+dv-artur-sapashev-2135-db	t3.small	10.46.11.10	None
+dv-artur-sapashev-2135-k3s-server	m7i-flex.large	10.46.1.10	13.51.202.145
+
+$ [k3s-server] identity and key files
+arn:aws:sts::533206544180:assumed-role/dv-artur-sapashev-2135-node/i-0a7e7491400b0f940
+ls: cannot access '/root/.aws/credentials': No such file or directory
+0
+
+
+$ [k3s-agent] identity and key files
+arn:aws:sts::533206544180:assumed-role/dv-artur-sapashev-2135-node/i-0e54f1c2b9b864658
+ls: cannot access '/root/.aws/credentials': No such file or directory
+0
+
+
+$ [db] identity and key files
+arn:aws:sts::533206544180:assumed-role/dv-artur-sapashev-2135-db/i-02f2abec53db48333
+ls: cannot access '/root/.aws/credentials': No such file or directory
+0
+

@@ -1,0 +1,23 @@
+NAME                            STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION           CONTAINER-RUNTIME
+dv-artur-sapashev-2135-agent    Ready    <none>          53m   v1.37.3+k3s1   10.46.11.20   <none>        Ubuntu 26.04.1 LTS   7.0.0-1021-aws (amd64)   containerd://2.3.7-k3s1
+dv-artur-sapashev-2135-server   Ready    control-plane   53m   v1.37.3+k3s1   10.46.1.10    <none>        Ubuntu 26.04.1 LTS   7.0.0-1021-aws (amd64)   containerd://2.3.7-k3s1
+
+NAME                                          READY   STATUS    RESTARTS   AGE   IP           NODE                            NOMINATED NODE   READINESS GATES
+dv-artur-sapashev-2135-app-65dccf6b75-hs6q2   1/1     Running   0          33m   10.42.1.7    dv-artur-sapashev-2135-agent    <none>           <none>
+dv-artur-sapashev-2135-app-65dccf6b75-l98db   1/1     Running   0          33m   10.42.0.20   dv-artur-sapashev-2135-server   <none>           <none>
+
+NAME                                                             REFERENCE                               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/dv-artur-sapashev-2135-app   Deployment/dv-artur-sapashev-2135-app   cpu: 30%/70%   2         6         2          33m
+
+NAME                                                    MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/dv-artur-sapashev-2135-app   1               N/A               1                     33m
+
+NAME                            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+dv-artur-sapashev-2135-agent    75m          3%       911Mi           47%         
+dv-artur-sapashev-2135-server   135m         6%       1935Mi          24%         
+
+NAMESPACE                        NAME                                   STORETYPE            STORE                        REFRESH INTERVAL   STATUS         READY   LAST SYNC
+dv-artur-sapashev-2135-ops       dv-artur-sapashev-2135-observability   ClusterSecretStore   dv-artur-sapashev-2135-ssm   1m                 SecretSynced   True    5s
+dv-artur-sapashev-2135-prod      dv-artur-sapashev-2135-app             ClusterSecretStore   dv-artur-sapashev-2135-ssm   1m                 SecretSynced   True    1s
+dv-artur-sapashev-2135-staging   dv-artur-sapashev-2135-app             ClusterSecretStore   dv-artur-sapashev-2135-ssm   1m                 SecretSynced   True    5s
+

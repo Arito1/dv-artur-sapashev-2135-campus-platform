@@ -1,0 +1,12 @@
+Rollback, deploy.yml: prod, v0.1.0. GET /info and /api/items from a laptop, 6 threads
+target v0.1.0, 181 s, finished 2026-12-08 19:44:56 UTC
+  v0.2.0: 2940 requests answered
+  v0.1.0: 322 requests answered
+total 3262, errors 0
+
+Release v1.0.0, the same load
+target v1.0.0, 328 s, finished 2026-12-08 19:50:35 UTC
+  v0.1.0: 4486 requests answered
+  v1.0.0: 432 requests answered
+total 4918, errors 0
+

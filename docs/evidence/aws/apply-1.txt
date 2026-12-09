@@ -1,0 +1,1952 @@
+ephemeral.random_password.initial["db/app_rw_staging"]: Opening...
+ephemeral.random_password.initial["db/admin"]: Opening...
+ephemeral.random_password.initial["app/secret_key"]: Opening...
+ephemeral.random_password.initial["db/app_rw"]: Opening...
+ephemeral.random_password.initial["app/secret_key_staging"]: Opening...
+ephemeral.random_password.initial["db/exporter"]: Opening...
+ephemeral.random_password.initial["k3s/token"]: Opening...
+ephemeral.random_password.initial["db/app_ro"]: Opening...
+ephemeral.random_password.initial["grafana/admin"]: Opening...
+ephemeral.random_password.initial["db/app_rw"]: Opening complete after 0s
+ephemeral.random_password.initial["k3s/token"]: Opening complete after 0s
+ephemeral.random_password.initial["app/secret_key"]: Opening complete after 0s
+ephemeral.random_password.initial["db/exporter"]: Opening complete after 0s
+ephemeral.random_password.initial["db/app_rw_staging"]: Opening complete after 0s
+ephemeral.random_password.initial["grafana/admin"]: Opening complete after 0s
+ephemeral.random_password.initial["db/admin"]: Opening complete after 0s
+ephemeral.random_password.initial["app/secret_key_staging"]: Opening complete after 0s
+ephemeral.random_password.initial["db/app_ro"]: Opening complete after 0s
+data.aws_caller_identity.me: Reading...
+data.aws_iam_policy_document.ec2_assume: Reading...
+data.aws_ssm_parameter.ubuntu: Reading...
+data.aws_iam_policy_document.ssm_agent: Reading...
+data.aws_iam_policy_document.ec2_assume: Read complete after 0s [id=2851119427]
+data.aws_iam_policy_document.ssm_agent: Read complete after 0s [id=1190778955]
+data.aws_caller_identity.me: Read complete after 0s [id=533206544180]
+data.aws_ssm_parameter.ubuntu: Read complete after 1s [id=/aws/service/canonical/ubuntu/server/26.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+ephemeral.random_password.initial["db/admin"]: Closing...
+ephemeral.random_password.initial["db/admin"]: Closing complete after 0s
+ephemeral.random_password.initial["app/secret_key_staging"]: Closing...
+ephemeral.random_password.initial["app/secret_key_staging"]: Closing complete after 0s
+ephemeral.random_password.initial["app/secret_key"]: Closing...
+ephemeral.random_password.initial["app/secret_key"]: Closing complete after 0s
+ephemeral.random_password.initial["db/exporter"]: Closing...
+ephemeral.random_password.initial["db/exporter"]: Closing complete after 0s
+ephemeral.random_password.initial["db/app_rw_staging"]: Closing...
+ephemeral.random_password.initial["db/app_rw_staging"]: Closing complete after 0s
+ephemeral.random_password.initial["db/app_ro"]: Closing...
+ephemeral.random_password.initial["db/app_ro"]: Closing complete after 0s
+ephemeral.random_password.initial["k3s/token"]: Closing...
+ephemeral.random_password.initial["k3s/token"]: Closing complete after 0s
+ephemeral.random_password.initial["db/app_rw"]: Closing...
+ephemeral.random_password.initial["db/app_rw"]: Closing complete after 0s
+ephemeral.random_password.initial["grafana/admin"]: Closing...
+ephemeral.random_password.initial["grafana/admin"]: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # data.aws_iam_policy_document.db will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "db" {
+      + id                      = (known after apply)
+      + json                    = (known after apply)
+      + minified_json           = (known after apply)
+      + source_policy_documents = [
+          + jsonencode(
+                {
+                  + Statement = [
+                      + {
+                          + Action   = [
+                              + "ssmmessages:OpenDataChannel",
+                              + "ssmmessages:OpenControlChannel",
+                              + "ssmmessages:CreateDataChannel",
+                              + "ssmmessages:CreateControlChannel",
+                              + "ssm:UpdateInstanceInformation",
+                              + "ssm:UpdateInstanceAssociationStatus",
+                              + "ssm:UpdateAssociationStatus",
+                              + "ssm:PutInventory",
+                              + "ssm:ListInstanceAssociations",
+                              + "ssm:ListAssociations",
+                              + "ssm:GetDocument",
+                              + "ssm:GetDeployablePatchSnapshotForInstance",
+                              + "ssm:DescribeDocument",
+                              + "ec2messages:SendReply",
+                              + "ec2messages:GetMessages",
+                              + "ec2messages:GetEndpoint",
+                              + "ec2messages:FailMessage",
+                              + "ec2messages:DeleteMessage",
+                              + "ec2messages:AcknowledgeMessage",
+                            ]
+                          + Effect   = "Allow"
+                          + Resource = "*"
+                        },
+                    ]
+                  + Version   = "2012-10-17"
+                }
+            ),
+        ]
+
+      + statement {
+          + actions   = [
+              + "ssm:GetParameter",
+              + "ssm:PutParameter",
+            ]
+          + resources = [
+              + "arn:aws:ssm:eu-north-1:533206544180:parameter/dv-artur-sapashev-2135/db/*",
+            ]
+          + sid       = "ReadAndRotateDbPasswords"
+        }
+      + statement {
+          + actions   = [
+              + "s3:ListBucket",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "ListBackups"
+        }
+      + statement {
+          + actions   = [
+              + "s3:GetObject",
+              + "s3:PutObject",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "WriteAndReadBackups"
+        }
+    }
+
+  # data.aws_iam_policy_document.github will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "github" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "ecr:GetAuthorizationToken",
+            ]
+          + resources = [
+              + "*",
+            ]
+        }
+      + statement {
+          + actions   = [
+              + "ecr:BatchCheckLayerAvailability",
+              + "ecr:BatchGetImage",
+              + "ecr:CompleteLayerUpload",
+              + "ecr:DescribeImages",
+              + "ecr:GetDownloadUrlForLayer",
+              + "ecr:InitiateLayerUpload",
+              + "ecr:PutImage",
+              + "ecr:UploadLayerPart",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "PushAppImage"
+        }
+      + statement {
+          + actions   = [
+              + "ssm:SendCommand",
+            ]
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "RunOnlyTheDeployDocument"
+        }
+      + statement {
+          + actions   = [
+              + "ssm:GetCommandInvocation",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "ReadDeployResult"
+        }
+    }
+
+  # data.aws_iam_policy_document.github_assume will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "github_assume" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions = [
+              + "sts:AssumeRoleWithWebIdentity",
+            ]
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "repo:Arito1@122904755/dv-artur-sapashev-2135-campus-platform@1488316472:environment:staging",
+                  + "repo:Arito1@122904755/dv-artur-sapashev-2135-campus-platform@1488316472:environment:prod",
+                ]
+              + variable = "token.actions.githubusercontent.com:sub"
+            }
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "sts.amazonaws.com",
+                ]
+              + variable = "token.actions.githubusercontent.com:aud"
+            }
+
+          + principals {
+              + identifiers = [
+                  + (known after apply),
+                ]
+              + type        = "Federated"
+            }
+        }
+    }
+
+  # data.aws_iam_policy_document.node will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "node" {
+      + id                      = (known after apply)
+      + json                    = (known after apply)
+      + minified_json           = (known after apply)
+      + source_policy_documents = [
+          + jsonencode(
+                {
+                  + Statement = [
+                      + {
+                          + Action   = [
+                              + "ssmmessages:OpenDataChannel",
+                              + "ssmmessages:OpenControlChannel",
+                              + "ssmmessages:CreateDataChannel",
+                              + "ssmmessages:CreateControlChannel",
+                              + "ssm:UpdateInstanceInformation",
+                              + "ssm:UpdateInstanceAssociationStatus",
+                              + "ssm:UpdateAssociationStatus",
+                              + "ssm:PutInventory",
+                              + "ssm:ListInstanceAssociations",
+                              + "ssm:ListAssociations",
+                              + "ssm:GetDocument",
+                              + "ssm:GetDeployablePatchSnapshotForInstance",
+                              + "ssm:DescribeDocument",
+                              + "ec2messages:SendReply",
+                              + "ec2messages:GetMessages",
+                              + "ec2messages:GetEndpoint",
+                              + "ec2messages:FailMessage",
+                              + "ec2messages:DeleteMessage",
+                              + "ec2messages:AcknowledgeMessage",
+                            ]
+                          + Effect   = "Allow"
+                          + Resource = "*"
+                        },
+                    ]
+                  + Version   = "2012-10-17"
+                }
+            ),
+        ]
+
+      + statement {
+          + actions   = [
+              + "ssm:GetParameter",
+              + "ssm:GetParameters",
+            ]
+          + resources = [
+              + "arn:aws:ssm:eu-north-1:533206544180:parameter/dv-artur-sapashev-2135/app/secret_key",
+              + "arn:aws:ssm:eu-north-1:533206544180:parameter/dv-artur-sapashev-2135/app/secret_key_staging",
+              + "arn:aws:ssm:eu-north-1:533206544180:parameter/dv-artur-sapashev-2135/db/app_ro",
+              + "arn:aws:ssm:eu-north-1:533206544180:parameter/dv-artur-sapashev-2135/db/app_rw",
+              + "arn:aws:ssm:eu-north-1:533206544180:parameter/dv-artur-sapashev-2135/db/app_rw_staging",
+              + "arn:aws:ssm:eu-north-1:533206544180:parameter/dv-artur-sapashev-2135/db/exporter",
+              + "arn:aws:ssm:eu-north-1:533206544180:parameter/dv-artur-sapashev-2135/grafana/admin",
+              + "arn:aws:ssm:eu-north-1:533206544180:parameter/dv-artur-sapashev-2135/k3s/token",
+            ]
+          + sid       = "ReadSecretsForPods"
+        }
+      + statement {
+          + actions   = [
+              + "ecr:GetAuthorizationToken",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "EcrLogin"
+        }
+      + statement {
+          + actions   = [
+              + "ecr:BatchCheckLayerAvailability",
+              + "ecr:BatchGetImage",
+              + "ecr:GetDownloadUrlForLayer",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "PullAppImage"
+        }
+      + statement {
+          + actions   = [
+              + "s3:ListBucket",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "AttachmentsBucket"
+        }
+      + statement {
+          + actions   = [
+              + "s3:GetObject",
+              + "s3:PutObject",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "AttachmentsObjects"
+        }
+      + statement {
+          + actions   = [
+              + "logs:CreateLogStream",
+              + "logs:DescribeLogStreams",
+              + "logs:PutLogEvents",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "ShipPodLogs"
+        }
+    }
+
+  # aws_budgets_budget.monthly will be created
+  + resource "aws_budgets_budget" "monthly" {
+      + account_id        = (known after apply)
+      + arn               = (known after apply)
+      + budget_type       = "COST"
+      + id                = (known after apply)
+      + limit_amount      = "20"
+      + limit_unit        = "USD"
+      + name              = "dv-artur-sapashev-2135-monthly"
+      + name_prefix       = (known after apply)
+      + tags_all          = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + time_period_end   = "2087-06-15_00:00"
+      + time_period_start = (known after apply)
+      + time_unit         = "MONTHLY"
+
+      + cost_filter (known after apply)
+
+      + cost_types {
+          + include_credit             = false
+          + include_discount           = true
+          + include_other_subscription = true
+          + include_recurring          = true
+          + include_refund             = true
+          + include_subscription       = true
+          + include_support            = true
+          + include_tax                = true
+          + include_upfront            = true
+          + use_amortized              = false
+          + use_blended                = false
+        }
+
+      + notification {
+          # At least one attribute in this block is (or was) sensitive,
+          # so its contents will not be displayed.
+        }
+      + notification {
+          # At least one attribute in this block is (or was) sensitive,
+          # so its contents will not be displayed.
+        }
+      + notification {
+          # At least one attribute in this block is (or was) sensitive,
+          # so its contents will not be displayed.
+        }
+    }
+
+  # aws_cloudwatch_log_group.pods will be created
+  + resource "aws_cloudwatch_log_group" "pods" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/dv-artur-sapashev-2135/pods"
+      + name_prefix                 = (known after apply)
+      + region                      = "eu-north-1"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+    }
+
+  # aws_ecr_repository.app will be created
+  + resource "aws_ecr_repository" "app" {
+      + arn                  = (known after apply)
+      + force_delete         = true
+      + id                   = (known after apply)
+      + image_tag_mutability = "IMMUTABLE"
+      + name                 = "dv-artur-sapashev-2135-app"
+      + region               = "eu-north-1"
+      + registry_id          = (known after apply)
+      + repository_url       = (known after apply)
+      + tags_all             = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+
+      + image_scanning_configuration {
+          + scan_on_push = true
+        }
+    }
+
+  # aws_eip.server will be created
+  + resource "aws_eip" "server" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "eu-north-1"
+      + tags                 = {
+          + "Name" = "dv-artur-sapashev-2135-ingress"
+        }
+      + tags_all             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-ingress"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+    }
+
+  # aws_iam_instance_profile.vm["db"] will be created
+  + resource "aws_iam_instance_profile" "vm" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = "dv-artur-sapashev-2135-db"
+      + name_prefix = (known after apply)
+      + path        = "/"
+      + role        = "dv-artur-sapashev-2135-db"
+      + tags_all    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # aws_iam_instance_profile.vm["node"] will be created
+  + resource "aws_iam_instance_profile" "vm" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = "dv-artur-sapashev-2135-node"
+      + name_prefix = (known after apply)
+      + path        = "/"
+      + role        = "dv-artur-sapashev-2135-node"
+      + tags_all    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # aws_iam_openid_connect_provider.github will be created
+  + resource "aws_iam_openid_connect_provider" "github" {
+      + arn             = (known after apply)
+      + client_id_list  = [
+          + "sts.amazonaws.com",
+        ]
+      + id              = (known after apply)
+      + tags_all        = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + thumbprint_list = (known after apply)
+      + url             = "https://token.actions.githubusercontent.com"
+    }
+
+  # aws_iam_role.github will be created
+  + resource "aws_iam_role" "github" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = (known after apply)
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "dv-artur-sapashev-2135-github-cd"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role.vm["db"] will be created
+  + resource "aws_iam_role" "vm" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "dv-artur-sapashev-2135-db"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role.vm["node"] will be created
+  + resource "aws_iam_role" "vm" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "dv-artur-sapashev-2135-node"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role_policy.github will be created
+  + resource "aws_iam_role_policy" "github" {
+      + id          = (known after apply)
+      + name        = "dv-artur-sapashev-2135-github-cd"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_iam_role_policy.vm["db"] will be created
+  + resource "aws_iam_role_policy" "vm" {
+      + id          = (known after apply)
+      + name        = "dv-artur-sapashev-2135-db"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_iam_role_policy.vm["node"] will be created
+  + resource "aws_iam_role_policy" "vm" {
+      + id          = (known after apply)
+      + name        = "dv-artur-sapashev-2135-node"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_instance.private["db"] will be created
+  + resource "aws_instance" "private" {
+      + ami                                  = "ami-018084e3ec3fb333f"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "dv-artur-sapashev-2135-db"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.small"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.46.11.10"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "eu-north-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "dv-artur-sapashev-2135-db"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-db"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 20
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # aws_instance.private["k3s-agent"] will be created
+  + resource "aws_instance" "private" {
+      + ami                                  = "ami-018084e3ec3fb333f"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "dv-artur-sapashev-2135-node"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.small"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.46.11.20"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "eu-north-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "dv-artur-sapashev-2135-k3s-agent"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-k3s-agent"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 2
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 20
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # aws_instance.server will be created
+  + resource "aws_instance" "server" {
+      + ami                                  = "ami-018084e3ec3fb333f"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "dv-artur-sapashev-2135-node"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "m7i-flex.large"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.46.1.10"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "eu-north-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = false
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Name" = "dv-artur-sapashev-2135-k3s-server"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-k3s-server"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 2
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 30
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # aws_internet_gateway.main will be created
+  + resource "aws_internet_gateway" "main" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "eu-north-1"
+      + tags     = {
+          + "Name" = "dv-artur-sapashev-2135-igw"
+        }
+      + tags_all = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-igw"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # aws_route_table.private will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "eu-north-1"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + network_interface_id       = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "dv-artur-sapashev-2135-private"
+        }
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-private"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # aws_route_table.public will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "eu-north-1"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + gateway_id                 = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "dv-artur-sapashev-2135-public"
+        }
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-public"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # aws_route_table_association.private will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + region         = "eu-north-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.public will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "eu-north-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_s3_bucket.this["backups"] will be created
+  + resource "aws_s3_bucket" "this" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "dv-artur-sapashev-2135-backups-533206544180"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "eu-north-1"
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # aws_s3_bucket.this["uploads"] will be created
+  + resource "aws_s3_bucket" "this" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "dv-artur-sapashev-2135-uploads-533206544180"
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "eu-north-1"
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # aws_s3_bucket_lifecycle_configuration.backups will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "backups" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + region                                 = "eu-north-1"
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "dv-artur-sapashev-2135-expire-backups"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + expiration {
+              + days                         = 30
+              + expired_object_delete_marker = false
+            }
+
+          + filter {
+              + prefix = "mysql/"
+            }
+
+          + noncurrent_version_expiration {
+              + noncurrent_days = 1
+            }
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.this["backups"] will be created
+  + resource "aws_s3_bucket_public_access_block" "this" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "eu-north-1"
+      + restrict_public_buckets = true
+    }
+
+  # aws_s3_bucket_public_access_block.this["uploads"] will be created
+  + resource "aws_s3_bucket_public_access_block" "this" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "eu-north-1"
+      + restrict_public_buckets = true
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.this["backups"] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "eu-north-1"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "AES256"
+            }
+        }
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.this["uploads"] will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "eu-north-1"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "AES256"
+            }
+        }
+    }
+
+  # aws_s3_bucket_versioning.this["backups"] will be created
+  + resource "aws_s3_bucket_versioning" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "eu-north-1"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # aws_s3_bucket_versioning.this["uploads"] will be created
+  + resource "aws_s3_bucket_versioning" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "eu-north-1"
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # aws_security_group.db will be created
+  + resource "aws_security_group" "db" {
+      + arn                    = (known after apply)
+      + description            = "MySQL, reachable only from the k3s nodes"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "dv-artur-sapashev-2135-db"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "eu-north-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "dv-artur-sapashev-2135-db"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-db"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.ingress will be created
+  + resource "aws_security_group" "ingress" {
+      + arn                    = (known after apply)
+      + description            = "HTTP and HTTPS from the internet to the Traefik ingress"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "dv-artur-sapashev-2135-ingress"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "eu-north-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "dv-artur-sapashev-2135-ingress"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-ingress"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.nodes will be created
+  + resource "aws_security_group" "nodes" {
+      + arn                    = (known after apply)
+      + description            = "Traffic between k3s nodes"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "dv-artur-sapashev-2135-nodes"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "eu-north-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "dv-artur-sapashev-2135-nodes"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-nodes"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_ssm_document.deploy will be created
+  + resource "aws_ssm_document" "deploy" {
+      + arn              = (known after apply)
+      + content          = <<-EOT
+            "description": "Deploy the campus job board"
+            "mainSteps":
+            - "action": "aws:runShellScript"
+              "inputs":
+                "runCommand":
+                - "#!/bin/bash"
+                - "set -euo pipefail"
+                - "export HOME=/root"
+                - "cd /opt/campus-platform"
+                - "git fetch --quiet --tags origin main"
+                - "git merge-base --is-ancestor {{ GitSha }} origin/main || { echo 'commit is
+                  not on main' >&2; exit 1; }"
+                - "git checkout --quiet --force --detach {{ GitSha }}"
+                - "if [ {{ Environment }} = staging ]; then bash ops/deploy.sh platform; fi"
+                - "bash ops/deploy.sh {{ Environment }} {{ ImageTag }}"
+                "timeoutSeconds": "1200"
+              "name": "deploy"
+            "parameters":
+              "Environment":
+                "allowedValues":
+                - "staging"
+                - "prod"
+                "type": "String"
+              "GitSha":
+                "allowedPattern": "^[0-9a-f]{40}$"
+                "type": "String"
+              "ImageTag":
+                "allowedPattern": "^[A-Za-z0-9._-]{1,64}$"
+                "type": "String"
+            "schemaVersion": "2.2"
+        EOT
+      + created_date     = (known after apply)
+      + default_version  = (known after apply)
+      + description      = (known after apply)
+      + document_format  = "YAML"
+      + document_type    = "Command"
+      + document_version = (known after apply)
+      + hash             = (known after apply)
+      + hash_type        = (known after apply)
+      + id               = (known after apply)
+      + latest_version   = (known after apply)
+      + name             = "dv-artur-sapashev-2135-deploy"
+      + owner            = (known after apply)
+      + parameter        = (known after apply)
+      + platform_types   = (known after apply)
+      + region           = "eu-north-1"
+      + schema_version   = (known after apply)
+      + status           = (known after apply)
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+    }
+
+  # aws_ssm_parameter.secret["app/secret_key"] will be created
+  + resource "aws_ssm_parameter" "secret" {
+      + arn              = (known after apply)
+      + data_type        = (known after apply)
+      + has_value_wo     = (known after apply)
+      + id               = (known after apply)
+      + insecure_value   = (known after apply)
+      + key_id           = (known after apply)
+      + name             = "/dv-artur-sapashev-2135/app/secret_key"
+      + region           = "eu-north-1"
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + tier             = (known after apply)
+      + type             = "SecureString"
+      + value            = (sensitive value)
+      + value_wo         = (write-only attribute)
+      + value_wo_version = 1
+      + version          = (known after apply)
+    }
+
+  # aws_ssm_parameter.secret["app/secret_key_staging"] will be created
+  + resource "aws_ssm_parameter" "secret" {
+      + arn              = (known after apply)
+      + data_type        = (known after apply)
+      + has_value_wo     = (known after apply)
+      + id               = (known after apply)
+      + insecure_value   = (known after apply)
+      + key_id           = (known after apply)
+      + name             = "/dv-artur-sapashev-2135/app/secret_key_staging"
+      + region           = "eu-north-1"
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + tier             = (known after apply)
+      + type             = "SecureString"
+      + value            = (sensitive value)
+      + value_wo         = (write-only attribute)
+      + value_wo_version = 1
+      + version          = (known after apply)
+    }
+
+  # aws_ssm_parameter.secret["db/admin"] will be created
+  + resource "aws_ssm_parameter" "secret" {
+      + arn              = (known after apply)
+      + data_type        = (known after apply)
+      + has_value_wo     = (known after apply)
+      + id               = (known after apply)
+      + insecure_value   = (known after apply)
+      + key_id           = (known after apply)
+      + name             = "/dv-artur-sapashev-2135/db/admin"
+      + region           = "eu-north-1"
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + tier             = (known after apply)
+      + type             = "SecureString"
+      + value            = (sensitive value)
+      + value_wo         = (write-only attribute)
+      + value_wo_version = 1
+      + version          = (known after apply)
+    }
+
+  # aws_ssm_parameter.secret["db/app_ro"] will be created
+  + resource "aws_ssm_parameter" "secret" {
+      + arn              = (known after apply)
+      + data_type        = (known after apply)
+      + has_value_wo     = (known after apply)
+      + id               = (known after apply)
+      + insecure_value   = (known after apply)
+      + key_id           = (known after apply)
+      + name             = "/dv-artur-sapashev-2135/db/app_ro"
+      + region           = "eu-north-1"
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + tier             = (known after apply)
+      + type             = "SecureString"
+      + value            = (sensitive value)
+      + value_wo         = (write-only attribute)
+      + value_wo_version = 1
+      + version          = (known after apply)
+    }
+
+  # aws_ssm_parameter.secret["db/app_rw"] will be created
+  + resource "aws_ssm_parameter" "secret" {
+      + arn              = (known after apply)
+      + data_type        = (known after apply)
+      + has_value_wo     = (known after apply)
+      + id               = (known after apply)
+      + insecure_value   = (known after apply)
+      + key_id           = (known after apply)
+      + name             = "/dv-artur-sapashev-2135/db/app_rw"
+      + region           = "eu-north-1"
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + tier             = (known after apply)
+      + type             = "SecureString"
+      + value            = (sensitive value)
+      + value_wo         = (write-only attribute)
+      + value_wo_version = 1
+      + version          = (known after apply)
+    }
+
+  # aws_ssm_parameter.secret["db/app_rw_staging"] will be created
+  + resource "aws_ssm_parameter" "secret" {
+      + arn              = (known after apply)
+      + data_type        = (known after apply)
+      + has_value_wo     = (known after apply)
+      + id               = (known after apply)
+      + insecure_value   = (known after apply)
+      + key_id           = (known after apply)
+      + name             = "/dv-artur-sapashev-2135/db/app_rw_staging"
+      + region           = "eu-north-1"
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + tier             = (known after apply)
+      + type             = "SecureString"
+      + value            = (sensitive value)
+      + value_wo         = (write-only attribute)
+      + value_wo_version = 1
+      + version          = (known after apply)
+    }
+
+  # aws_ssm_parameter.secret["db/exporter"] will be created
+  + resource "aws_ssm_parameter" "secret" {
+      + arn              = (known after apply)
+      + data_type        = (known after apply)
+      + has_value_wo     = (known after apply)
+      + id               = (known after apply)
+      + insecure_value   = (known after apply)
+      + key_id           = (known after apply)
+      + name             = "/dv-artur-sapashev-2135/db/exporter"
+      + region           = "eu-north-1"
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + tier             = (known after apply)
+      + type             = "SecureString"
+      + value            = (sensitive value)
+      + value_wo         = (write-only attribute)
+      + value_wo_version = 1
+      + version          = (known after apply)
+    }
+
+  # aws_ssm_parameter.secret["grafana/admin"] will be created
+  + resource "aws_ssm_parameter" "secret" {
+      + arn              = (known after apply)
+      + data_type        = (known after apply)
+      + has_value_wo     = (known after apply)
+      + id               = (known after apply)
+      + insecure_value   = (known after apply)
+      + key_id           = (known after apply)
+      + name             = "/dv-artur-sapashev-2135/grafana/admin"
+      + region           = "eu-north-1"
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + tier             = (known after apply)
+      + type             = "SecureString"
+      + value            = (sensitive value)
+      + value_wo         = (write-only attribute)
+      + value_wo_version = 1
+      + version          = (known after apply)
+    }
+
+  # aws_ssm_parameter.secret["k3s/token"] will be created
+  + resource "aws_ssm_parameter" "secret" {
+      + arn              = (known after apply)
+      + data_type        = (known after apply)
+      + has_value_wo     = (known after apply)
+      + id               = (known after apply)
+      + insecure_value   = (known after apply)
+      + key_id           = (known after apply)
+      + name             = "/dv-artur-sapashev-2135/k3s/token"
+      + region           = "eu-north-1"
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + tier             = (known after apply)
+      + type             = "SecureString"
+      + value            = (sensitive value)
+      + value_wo         = (write-only attribute)
+      + value_wo_version = 1
+      + version          = (known after apply)
+    }
+
+  # aws_subnet.private will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "eu-north-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.46.11.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "eu-north-1"
+      + tags                                           = {
+          + "Name" = "dv-artur-sapashev-2135-private"
+        }
+      + tags_all                                       = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-private"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.public will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "eu-north-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.46.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "eu-north-1"
+      + tags                                           = {
+          + "Name" = "dv-artur-sapashev-2135-public"
+        }
+      + tags_all                                       = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-public"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_vpc.main will be created
+  + resource "aws_vpc" "main" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.46.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + network_firewall_association         = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "eu-north-1"
+      + tags                                 = {
+          + "Name" = "dv-artur-sapashev-2135-vpc"
+        }
+      + tags_all                             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-vpc"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+    }
+
+  # aws_vpc_endpoint.s3 will be created
+  + resource "aws_vpc_endpoint" "s3" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = (known after apply)
+      + region                = "eu-north-1"
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.eu-north-1.s3"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "Name" = "dv-artur-sapashev-2135-s3"
+        }
+      + tags_all              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "dv-artur-sapashev-2135-s3"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + vpc_endpoint_type     = "Gateway"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # aws_vpc_security_group_egress_rule.all["db"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "all" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Updates, images, AWS APIs"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "eu-north-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+    }
+
+  # aws_vpc_security_group_egress_rule.all["nodes"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "all" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Updates, images, AWS APIs"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "eu-north-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+    }
+
+  # aws_vpc_security_group_ingress_rule.db["mysql"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "db" {
+      + arn                          = (known after apply)
+      + description                  = "mysql from k3s nodes"
+      + from_port                    = 3306
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "eu-north-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + to_port                      = 3306
+    }
+
+  # aws_vpc_security_group_ingress_rule.db["node-exporter"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "db" {
+      + arn                          = (known after apply)
+      + description                  = "node-exporter from k3s nodes"
+      + from_port                    = 9100
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "eu-north-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + to_port                      = 9100
+    }
+
+  # aws_vpc_security_group_ingress_rule.nodes_self will be created
+  + resource "aws_vpc_security_group_ingress_rule" "nodes_self" {
+      + arn                          = (known after apply)
+      + description                  = "k3s API 6443, flannel VXLAN 8472, kubelet 10250, node-exporter 9100"
+      + id                           = (known after apply)
+      + ip_protocol                  = "-1"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "eu-north-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+    }
+
+  # aws_vpc_security_group_ingress_rule.web["443"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "web" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Public web traffic, and outbound web traffic of the private subnet on its way to NAT"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "eu-north-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + to_port                = 443
+    }
+
+  # aws_vpc_security_group_ingress_rule.web["80"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "web" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Public web traffic, and outbound web traffic of the private subnet on its way to NAT"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "eu-north-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "dv-artur-sapashev-2135"
+        }
+      + to_port                = 80
+    }
+
+Plan: 54 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + backup_bucket    = (known after apply)
+  + github_variables = {
+      + APP_URL         = (known after apply)
+      + AWS_REGION      = "eu-north-1"
+      + AWS_ROLE_ARN    = (known after apply)
+      + ECR_REPO        = (known after apply)
+      + SERVER_INSTANCE = (known after apply)
+    }
+  + instances        = {
+      + db         = (known after apply)
+      + k3s-agent  = (known after apply)
+      + k3s-server = (known after apply)
+    }
+  + network          = {
+      + private = "10.46.11.0/24"
+      + public  = "10.46.1.0/24"
+      + vpc     = (known after apply)
+    }
+  + url              = (known after apply)
+ephemeral.random_password.initial["db/app_rw"]: Opening...
+ephemeral.random_password.initial["app/secret_key"]: Opening...
+ephemeral.random_password.initial["k3s/token"]: Opening...
+ephemeral.random_password.initial["app/secret_key_staging"]: Opening...
+ephemeral.random_password.initial["db/app_ro"]: Opening...
+ephemeral.random_password.initial["grafana/admin"]: Opening...
+ephemeral.random_password.initial["db/admin"]: Opening...
+ephemeral.random_password.initial["db/app_rw_staging"]: Opening...
+ephemeral.random_password.initial["db/exporter"]: Opening...
+ephemeral.random_password.initial["db/exporter"]: Opening complete after 0s
+ephemeral.random_password.initial["k3s/token"]: Opening complete after 0s
+ephemeral.random_password.initial["db/admin"]: Opening complete after 0s
+ephemeral.random_password.initial["grafana/admin"]: Opening complete after 0s
+ephemeral.random_password.initial["app/secret_key_staging"]: Opening complete after 0s
+ephemeral.random_password.initial["app/secret_key"]: Opening complete after 0s
+ephemeral.random_password.initial["db/app_rw"]: Opening complete after 0s
+ephemeral.random_password.initial["db/app_ro"]: Opening complete after 0s
+ephemeral.random_password.initial["db/app_rw_staging"]: Opening complete after 0s
+aws_cloudwatch_log_group.pods: Creating...
+aws_iam_openid_connect_provider.github: Creating...
+aws_ssm_parameter.secret["k3s/token"]: Creating...
+aws_ssm_document.deploy: Creating...
+aws_ecr_repository.app: Creating...
+aws_vpc.main: Creating...
+aws_ssm_parameter.secret["db/exporter"]: Creating...
+aws_s3_bucket.this["uploads"]: Creating...
+aws_s3_bucket.this["backups"]: Creating...
+aws_budgets_budget.monthly: Creating...
+aws_ssm_parameter.secret["db/exporter"]: Creation complete after 1s [id=/dv-artur-sapashev-2135/db/exporter]
+aws_ssm_parameter.secret["db/app_ro"]: Creating...
+aws_ssm_parameter.secret["k3s/token"]: Creation complete after 1s [id=/dv-artur-sapashev-2135/k3s/token]
+aws_ssm_parameter.secret["db/admin"]: Creating...
+aws_ecr_repository.app: Creation complete after 2s [id=dv-artur-sapashev-2135-app]
+aws_ssm_parameter.secret["db/app_rw_staging"]: Creating...
+aws_cloudwatch_log_group.pods: Creation complete after 2s [id=/dv-artur-sapashev-2135/pods]
+aws_ssm_parameter.secret["grafana/admin"]: Creating...
+aws_iam_openid_connect_provider.github: Creation complete after 2s [id=arn:aws:iam::533206544180:oidc-provider/token.actions.githubusercontent.com]
+aws_ssm_document.deploy: Creation complete after 2s [id=dv-artur-sapashev-2135-deploy]
+aws_ssm_parameter.secret["app/secret_key_staging"]: Creating...
+aws_ssm_parameter.secret["db/app_rw"]: Creating...
+aws_ssm_parameter.secret["db/app_ro"]: Creation complete after 1s [id=/dv-artur-sapashev-2135/db/app_ro]
+aws_ssm_parameter.secret["app/secret_key"]: Creating...
+aws_ssm_parameter.secret["db/admin"]: Creation complete after 1s [id=/dv-artur-sapashev-2135/db/admin]
+data.aws_iam_policy_document.github_assume: Reading...
+data.aws_iam_policy_document.github_assume: Read complete after 0s [id=3732849699]
+aws_iam_role.github: Creating...
+aws_ssm_parameter.secret["db/app_rw_staging"]: Creation complete after 0s [id=/dv-artur-sapashev-2135/db/app_rw_staging]
+aws_ssm_parameter.secret["grafana/admin"]: Creation complete after 0s [id=/dv-artur-sapashev-2135/grafana/admin]
+aws_ssm_parameter.secret["app/secret_key_staging"]: Creation complete after 0s [id=/dv-artur-sapashev-2135/app/secret_key_staging]
+aws_ssm_parameter.secret["db/app_rw"]: Creation complete after 0s [id=/dv-artur-sapashev-2135/db/app_rw]
+aws_ssm_parameter.secret["app/secret_key"]: Creation complete after 1s [id=/dv-artur-sapashev-2135/app/secret_key]
+aws_iam_role.github: Creation complete after 1s [id=dv-artur-sapashev-2135-github-cd]
+aws_s3_bucket.this["uploads"]: Creation complete after 3s [id=dv-artur-sapashev-2135-uploads-533206544180]
+aws_s3_bucket.this["backups"]: Creation complete after 3s [id=dv-artur-sapashev-2135-backups-533206544180]
+data.aws_iam_policy_document.db: Reading...
+data.aws_iam_policy_document.node: Reading...
+aws_s3_bucket_public_access_block.this["backups"]: Creating...
+aws_s3_bucket_versioning.this["uploads"]: Creating...
+aws_s3_bucket_public_access_block.this["uploads"]: Creating...
+data.aws_iam_policy_document.db: Read complete after 0s [id=3918680215]
+aws_s3_bucket_server_side_encryption_configuration.this["uploads"]: Creating...
+aws_s3_bucket_versioning.this["backups"]: Creating...
+aws_s3_bucket_server_side_encryption_configuration.this["backups"]: Creating...
+data.aws_iam_policy_document.node: Read complete after 0s [id=2157748684]
+aws_iam_role.vm["node"]: Creating...
+aws_iam_role.vm["db"]: Creating...
+aws_vpc.main: Creation complete after 4s [id=vpc-0431517519e513c7d]
+aws_internet_gateway.main: Creating...
+aws_s3_bucket_public_access_block.this["uploads"]: Creation complete after 1s [id=dv-artur-sapashev-2135-uploads-533206544180]
+aws_security_group.db: Creating...
+aws_s3_bucket_public_access_block.this["backups"]: Creation complete after 1s [id=dv-artur-sapashev-2135-backups-533206544180]
+aws_security_group.ingress: Creating...
+aws_s3_bucket_server_side_encryption_configuration.this["backups"]: Creation complete after 2s [id=dv-artur-sapashev-2135-backups-533206544180]
+aws_subnet.private: Creating...
+aws_iam_role.vm["db"]: Creation complete after 2s [id=dv-artur-sapashev-2135-db]
+aws_internet_gateway.main: Creation complete after 1s [id=igw-0b6f3a86f554f004d]
+aws_security_group.nodes: Creating...
+aws_subnet.public: Creating...
+aws_iam_role.vm["node"]: Creation complete after 2s [id=dv-artur-sapashev-2135-node]
+aws_s3_bucket_server_side_encryption_configuration.this["uploads"]: Creation complete after 2s [id=dv-artur-sapashev-2135-uploads-533206544180]
+aws_route_table.public: Creating...
+aws_iam_role_policy.vm["node"]: Creating...
+aws_iam_role_policy.vm["node"]: Creation complete after 0s [id=dv-artur-sapashev-2135-node:dv-artur-sapashev-2135-node]
+aws_iam_role_policy.vm["db"]: Creating...
+aws_subnet.public: Creation complete after 0s [id=subnet-0a86c18593c73dbdf]
+aws_iam_instance_profile.vm["node"]: Creating...
+aws_subnet.private: Creation complete after 0s [id=subnet-01eb890d0bd1a6a95]
+aws_iam_instance_profile.vm["db"]: Creating...
+aws_s3_bucket_versioning.this["backups"]: Creation complete after 3s [id=dv-artur-sapashev-2135-backups-533206544180]
+aws_s3_bucket_versioning.this["uploads"]: Creation complete after 3s [id=dv-artur-sapashev-2135-uploads-533206544180]
+aws_s3_bucket_lifecycle_configuration.backups: Creating...
+aws_iam_role_policy.vm["db"]: Creation complete after 1s [id=dv-artur-sapashev-2135-db:dv-artur-sapashev-2135-db]
+aws_route_table.public: Creation complete after 1s [id=rtb-0a33fa7471ad9c605]
+aws_route_table_association.public: Creating...
+aws_security_group.db: Creation complete after 3s [id=sg-06cbfac7043d25fe1]
+aws_security_group.nodes: Creation complete after 2s [id=sg-0b843396a14506886]
+aws_vpc_security_group_egress_rule.all["db"]: Creating...
+aws_vpc_security_group_ingress_rule.nodes_self: Creating...
+aws_security_group.ingress: Creation complete after 3s [id=sg-0dda43de279c21a77]
+aws_vpc_security_group_ingress_rule.db["mysql"]: Creating...
+aws_vpc_security_group_egress_rule.all["nodes"]: Creating...
+aws_vpc_security_group_ingress_rule.db["node-exporter"]: Creating...
+aws_route_table_association.public: Creation complete after 1s [id=rtbassoc-004cae891c5f67f69]
+aws_vpc_security_group_ingress_rule.web["443"]: Creating...
+aws_vpc_security_group_egress_rule.all["db"]: Creation complete after 0s [id=sgr-095161cc40420689b]
+aws_vpc_security_group_ingress_rule.web["80"]: Creating...
+aws_vpc_security_group_ingress_rule.nodes_self: Creation complete after 0s [id=sgr-0aa612b6bb38dc97a]
+aws_vpc_security_group_ingress_rule.db["mysql"]: Creation complete after 0s [id=sgr-076a9a6c7b63f96b3]
+aws_vpc_security_group_egress_rule.all["nodes"]: Creation complete after 0s [id=sgr-0910b4ffe75b028d6]
+aws_vpc_security_group_ingress_rule.db["node-exporter"]: Creation complete after 1s [id=sgr-0a743fb2c907f578d]
+aws_vpc_security_group_ingress_rule.web["443"]: Creation complete after 1s [id=sgr-04c905c27a19a9329]
+aws_vpc_security_group_ingress_rule.web["80"]: Creation complete after 1s [id=sgr-09e4e5c90c9ac6494]
+aws_budgets_budget.monthly: Still creating... [00m10s elapsed]
+aws_budgets_budget.monthly: Creation complete after 12s [id=533206544180:dv-artur-sapashev-2135-monthly]
+aws_iam_instance_profile.vm["node"]: Creation complete after 7s [id=dv-artur-sapashev-2135-node]
+aws_iam_instance_profile.vm["db"]: Creation complete after 8s [id=dv-artur-sapashev-2135-db]
+aws_instance.server: Creating...
+aws_s3_bucket_lifecycle_configuration.backups: Still creating... [00m10s elapsed]
+aws_instance.server: Still creating... [00m10s elapsed]
+aws_s3_bucket_lifecycle_configuration.backups: Still creating... [00m20s elapsed]
+aws_instance.server: Creation complete after 18s [id=i-0a7e7491400b0f940]
+data.aws_iam_policy_document.github: Reading...
+aws_eip.server: Creating...
+aws_route_table.private: Creating...
+data.aws_iam_policy_document.github: Read complete after 0s [id=816129107]
+aws_iam_role_policy.github: Creating...
+aws_iam_role_policy.github: Creation complete after 1s [id=dv-artur-sapashev-2135-github-cd:dv-artur-sapashev-2135-github-cd]
+aws_route_table.private: Creation complete after 2s [id=rtb-0d1880e7ecde74c8d]
+aws_route_table_association.private: Creating...
+aws_vpc_endpoint.s3: Creating...
+aws_eip.server: Creation complete after 3s [id=eipalloc-0735c70e442daa414]
+aws_route_table_association.private: Creation complete after 1s [id=rtbassoc-0c04960d158bf0470]
+aws_instance.private["db"]: Creating...
+aws_instance.private["k3s-agent"]: Creating...
+aws_s3_bucket_lifecycle_configuration.backups: Still creating... [00m30s elapsed]
+aws_vpc_endpoint.s3: Creation complete after 8s [id=vpce-06ebaf76a8cb25508]
+aws_instance.private["db"]: Still creating... [00m10s elapsed]
+aws_instance.private["k3s-agent"]: Still creating... [00m10s elapsed]
+aws_s3_bucket_lifecycle_configuration.backups: Still creating... [00m40s elapsed]
+aws_instance.private["db"]: Creation complete after 14s [id=i-02f2abec53db48333]
+aws_instance.private["k3s-agent"]: Creation complete after 14s [id=i-0e54f1c2b9b864658]
+ephemeral.random_password.initial["db/app_rw_staging"]: Closing...
+ephemeral.random_password.initial["db/app_rw_staging"]: Closing complete after 0s
+ephemeral.random_password.initial["db/admin"]: Closing...
+ephemeral.random_password.initial["db/admin"]: Closing complete after 0s
+ephemeral.random_password.initial["grafana/admin"]: Closing...
+ephemeral.random_password.initial["grafana/admin"]: Closing complete after 0s
+ephemeral.random_password.initial["app/secret_key"]: Closing...
+ephemeral.random_password.initial["app/secret_key"]: Closing complete after 0s
+ephemeral.random_password.initial["db/app_rw"]: Closing...
+ephemeral.random_password.initial["db/app_rw"]: Closing complete after 0s
+ephemeral.random_password.initial["db/exporter"]: Closing...
+ephemeral.random_password.initial["db/exporter"]: Closing complete after 0s
+ephemeral.random_password.initial["k3s/token"]: Closing...
+ephemeral.random_password.initial["k3s/token"]: Closing complete after 0s
+ephemeral.random_password.initial["app/secret_key_staging"]: Closing...
+ephemeral.random_password.initial["app/secret_key_staging"]: Closing complete after 0s
+ephemeral.random_password.initial["db/app_ro"]: Closing...
+ephemeral.random_password.initial["db/app_ro"]: Closing complete after 0s
+aws_s3_bucket_lifecycle_configuration.backups: Still creating... [00m50s elapsed]
+aws_s3_bucket_lifecycle_configuration.backups: Creation complete after 56s [id=dv-artur-sapashev-2135-backups-533206544180]
+
+Apply complete! Resources: 54 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+backup_bucket = "dv-artur-sapashev-2135-backups-533206544180"
+github_variables = {
+  "APP_URL" = "http://13.51.202.145"
+  "AWS_REGION" = "eu-north-1"
+  "AWS_ROLE_ARN" = "arn:aws:iam::533206544180:role/dv-artur-sapashev-2135-github-cd"
+  "ECR_REPO" = "533206544180.dkr.ecr.eu-north-1.amazonaws.com/dv-artur-sapashev-2135-app"
+  "SERVER_INSTANCE" = "i-0a7e7491400b0f940"
+}
+instances = {
+  "db" = "i-02f2abec53db48333"
+  "k3s-agent" = "i-0e54f1c2b9b864658"
+  "k3s-server" = "i-0a7e7491400b0f940"
+}
+network = {
+  "private" = "10.46.11.0/24"
+  "public" = "10.46.1.0/24"
+  "vpc" = "vpc-0431517519e513c7d 10.46.0.0/16"
+}
+url = "http://13.51.202.145"

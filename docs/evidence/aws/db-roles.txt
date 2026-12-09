@@ -1,0 +1,53 @@
+$ roles and grants
++-------------------------+
+| VERSION()               |
++-------------------------+
+| 8.4.13-0ubuntu0.26.04.1 |
++-------------------------+
+app_ro	10.46.%
+app_rw	10.46.%
+app_rw_staging	10.46.%
+exporter	10.46.%
+admin	localhost
+GRANT USAGE ON *.* TO `app_ro`@`10.46.%`
+GRANT SELECT ON `campus`.* TO `app_ro`@`10.46.%`
+GRANT USAGE ON *.* TO `app_rw`@`10.46.%`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `campus`.* TO `app_rw`@`10.46.%`
+GRANT USAGE ON *.* TO `app_rw_staging`@`10.46.%`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `campus_staging`.* TO `app_rw_staging`@`10.46.%`
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO `exporter`@`10.46.%`
+GRANT SELECT ON `performance_schema`.* TO `exporter`@`10.46.%`
+GRANT USAGE ON *.* TO `admin`@`localhost`
+GRANT ALL PRIVILEGES ON `campus`.* TO `admin`@`localhost`
+GRANT ALL PRIVILEGES ON `campus_staging`.* TO `admin`@`localhost`
+
+validate_password.changed_characters_percentage	0
+validate_password.check_user_name	ON
+validate_password.dictionary_file	
+validate_password.length	13
+validate_password.mixed_case_count	1
+validate_password.number_count	1
+validate_password.policy	MEDIUM
+validate_password.special_char_count	1
+
+[app_ro] SELECT id,title FROM items
++----+-------------------+
+| id | title             |
++----+-------------------+
+|  1 | Library assistant |
+|  2 | DevOps intern     |
+|  3 | Lab technician    |
++----+-------------------+
+
+[app_ro] INSERT INTO items(title) VALUES ("x")
+ERROR 1142 (42000) at line 1: INSERT command denied to user 'app_ro'@'ip-10-46-11-10.eu-north-1.compute.internal' for table 'items'
+
+[app_rw] DROP TABLE items
+ERROR 1142 (42000) at line 1: DROP command denied to user 'app_rw'@'ip-10-46-11-10.eu-north-1.compute.internal' for table 'items'
+
+[root] weak passwords
+ERROR 1819 (HY000) at line 1: Your password does not satisfy the current policy requirements
+ERROR 1819 (HY000) at line 1: Your password does not satisfy the current policy requirements
+
+check-password Campus-Jobs1: {"ok":false,"min_length":13,"rules":{"min_length":false,"has_upper":true,"has_lower":true,"has_digit":true,"has_symbol":true,"not_common":true}}
+check-password Campus-Jobs12: {"ok":true,"min_length":13,"rules":{"min_length":true,"has_upper":true,"has_lower":true,"has_digit":true,"has_symbol":true,"not_common":true}}
